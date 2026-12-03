@@ -1,0 +1,2494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siap SAS! Matematika Kelas 3 SD — Kalimat Matematika & Pengukuran Panjang</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (ceria & ramah anak SD) + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'pop': '0 4px 0 0 rgba(0, 0, 0, 0.14)',
+            'pop-indigo': '0 4px 0 0 #3730a3',
+            'pop-emerald': '0 4px 0 0 #047857',
+            'pop-amber': '0 4px 0 0 #b45309',
+            'pop-rose': '0 4px 0 0 #be123c',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Gaya dasar & utilitas animasi ringan */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    .btn-pop {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-pop:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 0 rgba(0,0,0,0.15) !important;
+    }
+
+    /* Animasi lembut saat muncul */
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeSlide 0.28s ease-out forwards;
+    }
+
+    @keyframes popBounce {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    .animate-bounce-once {
+      animation: popBounce 0.35s ease;
+    }
+
+    /* Area drag benda pada penggaris agar responsif sentuhan */
+    .touch-drag {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Hilangkan spinner pada input angka agar tampilan bersih untuk anak */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Scrollbar rapi untuk penggaris di layar sangat kecil */
+    .ruler-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .ruler-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- ==================== HEADER & NAVIGASI UTAMA ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Judul -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 text-white flex items-center justify-center text-2xl shadow-md">
+          🚀
+        </div>
+        <div>
+          <h1 class="font-display text-lg sm:text-xl font-bold text-indigo-900 leading-tight">
+            Siap SAS! Matematika Kelas 3
+          </h1>
+          <p class="text-xs text-slate-500 font-medium">
+            Bimbel Kilat: Kalimat Matematika &amp; Pengukuran Panjang
+          </p>
+        </div>
+      </div>
+
+      <!-- Skor Bintang, Suara, dan Papan Coret-coret -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Bintang Pencapaian -->
+        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full shadow-sm" title="Total Bintang Latihan">
+          <span class="text-lg">⭐</span>
+          <span id="starCount" class="font-display font-bold text-amber-700 text-base">0</span>
+        </div>
+
+        <!-- Tombol Papan Coret-coret (Kertas Buram) -->
+        <button onclick="openScratchpad()" class="btn-pop flex items-center gap-1.5 bg-sky-100 hover:bg-sky-200 text-sky-800 font-semibold text-xs sm:text-sm px-3 py-2 rounded-xl border border-sky-200 shadow-sm">
+          <span>✏️</span>
+          <span class="hidden sm:inline">Kertas Buram</span>
+        </button>
+
+        <!-- Tombol Toggle Suara -->
+        <button id="soundToggleBtn" onclick="toggleSound()" class="btn-pop flex items-center justify-center w-10 h-10 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl border border-slate-200" title="Aktifkan/Matikan Efek Suara">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tab Navigasi Modul -->
+    <nav class="max-w-6xl mx-auto px-3 sm:px-6 pb-3 flex gap-2 overflow-x-auto">
+      <button onclick="switchTab('home')" id="tab-home" class="nav-tab flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-semibold text-sm transition-all">
+        <span>🏠</span> Beranda &amp; Rumus
+      </button>
+      <button onclick="switchTab('kalimat')" id="tab-kalimat" class="nav-tab flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-semibold text-sm transition-all">
+        <span>🧩</span> Bab 2: Kalimat Matematika
+      </button>
+      <button onclick="switchTab('panjang')" id="tab-panjang" class="nav-tab flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-semibold text-sm transition-all">
+        <span>📏</span> Bab 3: Pengukuran Panjang
+      </button>
+      <button onclick="switchTab('tryout')" id="tab-tryout" class="nav-tab flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-semibold text-sm transition-all">
+        <span>🏆</span> Tryout SAS (12 Soal)
+      </button>
+    </nav>
+  </header>
+
+  <!-- ==================== TOAST NOTIFIKASI (PENGGANTI ALERT) ==================== -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6">
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: BERANDA & RINGKASAN RUMUS SAKTI                           -->
+    <!-- ================================================================ -->
+    <section id="view-home" class="view-section space-y-6 animate-fade">
+      <!-- Banner Selamat Datang -->
+      <div class="rounded-3xl bg-gradient-to-r from-indigo-600 via-purple-600 to-fuchsia-600 text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
+        <div class="relative z-10 grid md:grid-cols-3 gap-6 items-center">
+          <div class="md:col-span-2 space-y-3">
+            <span class="inline-block bg-white/20 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase">
+              Persiapan Sumatif Akhir Semester (SAS)
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold leading-snug">
+              Halo Juara Kelas 3! Siap Taklukkan Ujian Besok? 🎯
+            </h2>
+            <p class="text-indigo-100 text-sm sm:text-base max-w-xl">
+              Hari ini kita akan berlatih bareng Galih, Meutia, dan Alfa tentang <strong>Kalimat Matematika</strong> dan <strong>Pengukuran Panjang</strong>. Pelajari trik cepatnya, coba simulasinya, lalu uji kemampuan di Tryout SAS!
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="switchTab('kalimat')" class="btn-pop bg-amber-400 hover:bg-amber-300 text-amber-950 font-display font-bold px-5 py-3 rounded-2xl shadow-pop-amber text-sm sm:text-base">
+                Mulai Bab 2: Kalimat Matematika →
+              </button>
+              <button onclick="switchTab('panjang')" class="btn-pop bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-display font-bold px-5 py-3 rounded-2xl shadow-pop-emerald text-sm sm:text-base">
+                Mulai Bab 3: Pengukuran Panjang →
+              </button>
+            </div>
+          </div>
+          <!-- Ilustrasi SVG Ceria -->
+          <div class="hidden md:flex justify-center">
+            <div class="bg-white/15 backdrop-blur-md rounded-3xl p-5 border border-white/25 text-center space-y-2">
+              <div class="text-5xl">📐🧮✨</div>
+              <div class="font-display font-bold text-lg">Target Besok:</div>
+              <div class="text-3xl font-display font-bold text-amber-300">NILAI 100!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Ringkasan "Contekan Rumus Sakti" untuk Guru & Siswa -->
+      <div>
+        <h3 class="font-display text-xl font-bold text-slate-800 mb-3 flex items-center gap-2">
+          <span>📌</span> Peta Konsep &amp; Jurus Anti-Salah Saat Ujian
+        </h3>
+        <div class="grid md:grid-cols-2 gap-5">
+          <!-- Kartu Bab 2 -->
+          <div class="bg-white rounded-3xl border-2 border-indigo-100 p-5 sm:p-6 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-2xl">🧩</span>
+                <div>
+                  <h4 class="font-display text-lg font-bold text-indigo-900">Bab 2: Kalimat Matematika</h4>
+                  <p class="text-xs text-slate-500">Mencari nilai kotak kosong (□) sampai 100</p>
+                </div>
+              </div>
+              <button onclick="switchTab('kalimat')" class="text-xs font-bold text-indigo-600 hover:underline">Buka Lab →</button>
+            </div>
+
+            <div class="space-y-2.5 text-sm">
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-indigo-50 border border-indigo-100">
+                <span class="font-display font-bold text-indigo-900 text-base">30 + <span class="px-2 py-0.5 bg-white rounded border-2 border-indigo-400">?</span> = 50</span>
+                <span class="text-xs sm:text-sm font-semibold text-indigo-700">Caranya: <strong>50 − 30</strong> = 20</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-indigo-50 border border-indigo-100">
+                <span class="font-display font-bold text-indigo-900 text-base"><span class="px-2 py-0.5 bg-white rounded border-2 border-indigo-400">?</span> + 16 = 54</span>
+                <span class="text-xs sm:text-sm font-semibold text-indigo-700">Caranya: <strong>54 − 16</strong> = 38</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-purple-50 border border-purple-100">
+                <span class="font-display font-bold text-purple-900 text-base">80 − <span class="px-2 py-0.5 bg-white rounded border-2 border-purple-400">?</span> = 45</span>
+                <span class="text-xs sm:text-sm font-semibold text-purple-700">Caranya: <strong>80 − 45</strong> = 35</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-2xl bg-rose-50 border-2 border-rose-300">
+                <div>
+                  <span class="font-display font-bold text-rose-900 text-base"><span class="px-2 py-0.5 bg-white rounded border-2 border-rose-500">?</span> − 45 = 27</span>
+                  <span class="block text-[11px] text-rose-600 font-bold">⚠️ SERING MENJEBAK!</span>
+                </div>
+                <span class="text-xs sm:text-sm font-bold text-rose-700 text-right">Caranya DITAMBAH:<br/><strong>45 + 27</strong> = 72</span>
+              </div>
+            </div>
+            <p class="mt-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-xl">
+              💡 <strong>Trik Ingat:</strong> Cuma kalau <strong>kotak kosong di PALING DEPAN pengurangan (<code class="font-bold">□ − b = c</code>)</strong> yang dicari dengan <strong>DITAMBAH</strong>. Tiga bentuk lainnya dicari dengan <strong>DIKURANG</strong>!
+            </p>
+          </div>
+
+          <!-- Kartu Bab 3 -->
+          <div class="bg-white rounded-3xl border-2 border-emerald-100 p-5 sm:p-6 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <span class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl">📏</span>
+                <div>
+                  <h4 class="font-display text-lg font-bold text-emerald-900">Bab 3: Pengukuran Panjang</h4>
+                  <p class="text-xs text-slate-500">Alat ukur baku, cara ukur, &amp; konversi m ↔ cm</p>
+                </div>
+              </div>
+              <button onclick="switchTab('panjang')" class="text-xs font-bold text-emerald-600 hover:underline">Buka Lab →</button>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-center">
+                <div class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Kunci Hubungan Satuan Baku</div>
+                <div class="font-display text-2xl font-bold text-emerald-900 mt-1">1 m = 100 cm &nbsp;|&nbsp; 100 cm = 1 m</div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-3 rounded-2xl bg-sky-50 border border-sky-100">
+                  <div class="font-display font-bold text-sky-900 text-sm">📐 Penggaris (cm)</div>
+                  <p class="text-xs text-slate-600 mt-1">Benda pendek: pensil, buku tulis, penghapus, jari.</p>
+                </div>
+                <div class="p-3 rounded-2xl bg-amber-50 border border-amber-100">
+                  <div class="font-display font-bold text-amber-900 text-sm">🎗️ Meteran (m/cm)</div>
+                  <p class="text-xs text-slate-600 mt-1">Benda panjang: pintu, meja, papan tulis, lemari, tinggi badan.</p>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-xs sm:text-sm text-rose-900 space-y-1">
+                <div class="font-bold text-rose-700">⚠️ 2 Jebakan Ujian Pengukuran Panjang:</div>
+                <p>1. <strong>Benda tidak mulai dari 0 cm:</strong> Panjang = <em>Angka Ujung Akhir − Angka Ujung Awal</em> (Misal mulai di 2, berakhir di 9 → 9 − 2 = <strong>7 cm</strong>).</p>
+                <p>2. <strong>Satuan campuran nol puluhan:</strong> <code class="font-bold">1 m 5 cm = 100 + 5 = 105 cm</code> (Bukan 15 cm!).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panduan Singkat untuk Kakak Tutor Bimbel -->
+      <div class="bg-amber-50/90 border border-amber-200 rounded-3xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="text-3xl">👩‍🏫</div>
+        <div class="text-sm text-amber-950 space-y-1">
+          <div class="font-display font-bold text-base">Alur Bimbel Rekomendasi (45–60 Menit):</div>
+          <p>
+            <strong>1.</strong> Jelaskan 4 pola di <em>Lab Kalimat Matematika</em> (10 mnt) →
+            <strong>2.</strong> Latihan mengukur &amp; konversi di <em>Lab Pengukuran Panjang</em> (15 mnt) →
+            <strong>3.</strong> Kerjakan <em>Tryout SAS</em> bersama atau mandiri (20 mnt) →
+            <strong>4.</strong> Bahas soal yang masih salah pakai fitur <em>Kertas Buram</em> (10 mnt).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: LAB KALIMAT MATEMATIKA (BAB 2)                            -->
+    <!-- ================================================================ -->
+    <section id="view-kalimat" class="view-section hidden space-y-6 animate-fade">
+      <!-- Sub-menu Bab 2 -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-indigo-900">🧩 Lab Kalimat Matematika (Bab 2)</h2>
+          <p class="text-sm text-slate-600">Belajar mencari bilangan yang hilang dengan Diagram Batang seperti di buku paket!</p>
+        </div>
+        <div class="inline-flex bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+          <button onclick="setKalimatMode('konsep')" id="km-btn-konsep" class="km-subbtn px-4 py-2 rounded-xl text-sm font-display font-semibold transition">
+            1. Pahami Pola
+          </button>
+          <button onclick="setKalimatMode('latihan')" id="km-btn-latihan" class="km-subbtn px-4 py-2 rounded-xl text-sm font-display font-semibold transition">
+            2. Latihan Kilat
+          </button>
+          <button onclick="setKalimatMode('kemungkinan')" id="km-btn-kemungkinan" class="km-subbtn px-4 py-2 rounded-xl text-sm font-display font-semibold transition">
+            3. Tebak Kemungkinan
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2.1: EKSPLORASI KONSEP DIAGRAM BATANG -->
+      <div id="km-panel-konsep" class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+        <!-- Pilih 4 Pola -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <button onclick="selectPattern(0)" id="pat-btn-0" class="pat-btn p-3.5 rounded-2xl border-2 text-left transition">
+            <div class="text-xs font-bold uppercase tracking-wide opacity-75">Pola 1 • Tambah</div>
+            <div class="font-display text-lg sm:text-xl font-bold mt-0.5">30 + □ = 50</div>
+            <div class="text-xs mt-1">Kotak di tengah</div>
+          </button>
+          <button onclick="selectPattern(1)" id="pat-btn-1" class="pat-btn p-3.5 rounded-2xl border-2 text-left transition">
+            <div class="text-xs font-bold uppercase tracking-wide opacity-75">Pola 2 • Tambah</div>
+            <div class="font-display text-lg sm:text-xl font-bold mt-0.5">□ + 16 = 54</div>
+            <div class="text-xs mt-1">Kotak di depan</div>
+          </button>
+          <button onclick="selectPattern(2)" id="pat-btn-2" class="pat-btn p-3.5 rounded-2xl border-2 text-left transition">
+            <div class="text-xs font-bold uppercase tracking-wide opacity-75">Pola 3 • Kurang</div>
+            <div class="font-display text-lg sm:text-xl font-bold mt-0.5">80 − □ = 45</div>
+            <div class="text-xs mt-1">Kotak di tengah</div>
+          </button>
+          <button onclick="selectPattern(3)" id="pat-btn-3" class="pat-btn p-3.5 rounded-2xl border-2 text-left transition">
+            <div class="text-xs font-bold uppercase tracking-wide opacity-75">Pola 4 • Jebakan!</div>
+            <div class="font-display text-lg sm:text-xl font-bold mt-0.5">□ − 45 = 27</div>
+            <div class="text-xs mt-1">Kotak di depan</div>
+          </button>
+        </div>
+
+        <!-- Visualisasi Cerita & Diagram Batang -->
+        <div class="grid md:grid-cols-2 gap-6 items-center bg-slate-50 rounded-3xl p-5 sm:p-6 border border-slate-200">
+          <!-- Cerita Kontekstual Buku Paket -->
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 bg-white px-3 py-1.5 rounded-full border border-slate-200 text-xs font-bold text-indigo-700">
+              <span id="pat-emoji">🔵</span>
+              <span id="pat-badge">Cerita Galih &amp; Andi</span>
+            </div>
+            <p id="pat-story" class="text-slate-700 text-sm sm:text-base leading-relaxed"></p>
+
+            <!-- Kalimat Matematika Besar -->
+            <div class="bg-white rounded-2xl p-4 border-2 border-indigo-200 text-center">
+              <div class="text-xs font-semibold text-slate-500 mb-1">Kalimat Matematikanya:</div>
+              <div id="pat-equation" class="font-display text-3xl sm:text-4xl font-bold text-indigo-900 tracking-wide"></div>
+            </div>
+
+            <!-- Langkah Penyelesaian -->
+            <div class="flex flex-wrap gap-2">
+              <button onclick="togglePatternSolution()" id="pat-reveal-btn" class="btn-pop bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold px-5 py-2.5 rounded-xl shadow-pop-indigo text-sm">
+                🔍 Lihat Cara Menghitungnya
+              </button>
+              <button onclick="randomizePatternExample()" class="btn-pop bg-white hover:bg-slate-100 text-slate-700 font-semibold px-4 py-2.5 rounded-xl border border-slate-300 text-sm">
+                🎲 Ganti Angka Baru
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Diagram Batang (Model Bagian - Keseluruhan seperti hlm 82, 92, 95) -->
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 space-y-4">
+            <div class="text-center font-display font-bold text-slate-700 text-sm">
+              Diagram Batang (Bagian &amp; Keseluruhan)
+            </div>
+
+            <!-- Bar Atas (Dua Bagian) -->
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold text-slate-400 text-center">Bagian 1 + Bagian 2</div>
+              <div class="flex gap-1.5 h-16">
+                <div id="bar-part1" class="rounded-xl flex flex-col items-center justify-center font-display font-bold text-lg transition-all duration-300 border-2"></div>
+                <div id="bar-part2" class="rounded-xl flex flex-col items-center justify-center font-display font-bold text-lg transition-all duration-300 border-2"></div>
+              </div>
+            </div>
+
+            <!-- Tanda Sama Dengan / Panah -->
+            <div class="flex items-center justify-center text-slate-400 font-bold text-xs gap-2">
+              <div class="h-px flex-1 bg-slate-200"></div>
+              <span>SAMA BESAR DENGAN KESELURUHAN</span>
+              <div class="h-px flex-1 bg-slate-200"></div>
+            </div>
+
+            <!-- Bar Bawah (Total / Keseluruhan) -->
+            <div class="space-y-1">
+              <div id="bar-whole" class="h-16 w-full rounded-xl flex flex-col items-center justify-center font-display font-bold text-xl transition-all duration-300 border-2"></div>
+              <div class="text-[11px] font-semibold text-slate-400 text-center">Jumlah Seluruhnya / Mula-mula (Terbesar)</div>
+            </div>
+
+            <!-- Box Penyelesaian (Hidden sampai diklik) -->
+            <div id="pat-solution-box" class="hidden rounded-2xl p-4 bg-emerald-50 border-2 border-emerald-300 text-emerald-900 space-y-1 animate-fade">
+              <div class="text-xs font-bold uppercase text-emerald-700">✅ Langkah Jawaban:</div>
+              <div id="pat-solution-text" class="font-display text-lg font-bold"></div>
+              <div id="pat-solution-check" class="text-xs text-emerald-800"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2.2: LATIHAN KILAT MESIN SOAL -->
+      <div id="km-panel-latihan" class="hidden bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-semibold text-slate-600">Pilih Fokus:</span>
+            <select id="kmFilter" onchange="generateKmQuestion()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+              <option value="all">Campuran Semua Pola (Rekomendasi)</option>
+              <option value="add">Hanya Penjumlahan (a + □ = c &amp; □ + b = c)</option>
+              <option value="sub">Hanya Pengurangan (a − □ = c &amp; □ − b = c)</option>
+              <option value="trap">Khusus Jebakan Ujian (□ − b = c)</option>
+              <option value="story">Khusus Soal Cerita</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2 text-sm font-bold text-indigo-700 bg-indigo-50 px-3.5 py-1.5 rounded-full">
+            <span>🔥 Beruntun Benar:</span>
+            <span id="kmStreak">0</span>
+          </div>
+        </div>
+
+        <!-- Area Soal -->
+        <div class="max-w-2xl mx-auto text-center space-y-5 py-2">
+          <div id="kmStoryBox" class="hidden text-left bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm sm:text-base text-amber-950 leading-relaxed"></div>
+
+          <div class="bg-gradient-to-b from-indigo-50 to-white border-2 border-indigo-200 rounded-3xl p-6 sm:p-8 shadow-inner">
+            <div class="text-xs font-bold uppercase tracking-wider text-indigo-500 mb-3">Isi bilangan pada kotak yang kosong!</div>
+            <div id="kmEquationDisplay" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 font-display text-3xl sm:text-5xl font-bold text-indigo-950">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+
+          <!-- Hint Diagram Batang (Opsional) -->
+          <div id="kmHintBox" class="hidden bg-sky-50 border border-sky-200 rounded-2xl p-4 text-sm text-sky-900 text-left space-y-2 animate-fade">
+            <div class="font-display font-bold text-sky-800">💡 Petunjuk Diagram Batang:</div>
+            <div id="kmHintText"></div>
+          </div>
+
+          <!-- Tombol Aksi -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="checkKmAnswer()" id="kmCheckBtn" class="btn-pop bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-7 py-3 rounded-2xl shadow-pop-emerald text-base">
+              ✅ Cek Jawaban
+            </button>
+            <button onclick="showKmHint()" class="btn-pop bg-sky-100 hover:bg-sky-200 text-sky-800 font-semibold px-4 py-3 rounded-2xl border border-sky-200 text-sm">
+              💡 Petunjuk
+            </button>
+            <button onclick="generateKmQuestion()" class="btn-pop bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-3 rounded-2xl border border-slate-300 text-sm">
+              ⏭️ Soal Berikutnya
+            </button>
+          </div>
+
+          <!-- Umpan Balik -->
+          <div id="kmFeedback" class="hidden rounded-2xl p-4 text-sm sm:text-base font-medium animate-fade"></div>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 2.3: TANTANGAN KEMUNGKINAN (SESUAI HLM 84, 86, 96, 100) -->
+      <div id="km-panel-kemungkinan" class="hidden bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display text-xl font-bold text-indigo-900">🎯 Tantangan Membuat 5 Kemungkinan!</h3>
+            <p class="text-sm text-slate-600">Mirip soal "Ayo Berpikir" &amp; "Asesmen" di Buku Paket! Buat 5 pasangan bilangan berbeda.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="setupPossibilityChallenge('add')" id="poss-add-btn" class="px-4 py-2 rounded-xl text-sm font-bold border-2 transition">
+              Penjumlahan (Total 95)
+            </button>
+            <button onclick="setupPossibilityChallenge('sub')" id="poss-sub-btn" class="px-4 py-2 rounded-xl text-sm font-bold border-2 transition">
+              Pengurangan (Sisa 40)
+            </button>
+          </div>
+        </div>
+
+        <div id="possPrompt" class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950"></div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-center border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 text-xs sm:text-sm font-display">
+                <th class="p-3 rounded-tl-xl">No</th>
+                <th id="possCol1" class="p-3">Bilangan 1</th>
+                <th class="p-3">Tanda</th>
+                <th id="possCol2" class="p-3">Bilangan 2</th>
+                <th class="p-3">=</th>
+                <th id="possCol3" class="p-3">Hasil</th>
+                <th class="p-3 rounded-tr-xl">Status</th>
+              </tr>
+            </thead>
+            <tbody id="possTableBody" class="divide-y divide-slate-100 text-sm">
+              <!-- 5 baris diisi via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button onclick="checkPossibilities()" class="btn-pop bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-pop-indigo">
+            ✅ Periksa 5 Kemungkinan
+          </button>
+          <button onclick="fillPossibilityExample()" class="text-xs sm:text-sm font-semibold text-indigo-600 hover:underline">
+            ✨ Isi Contoh Baris 1
+          </button>
+        </div>
+        <div id="possFeedback" class="hidden rounded-2xl p-4 text-sm font-semibold"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: LAB PENGUKURAN PANJANG (BAB 3)                            -->
+    <!-- ================================================================ -->
+    <section id="view-panjang" class="view-section hidden space-y-6 animate-fade">
+      <!-- Header & Sub-menu Bab 3 -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-emerald-900">📏 Lab Pengukuran Panjang (Bab 3)</h2>
+          <p class="text-sm text-slate-600">Simulasi penggaris interaktif, pilih alat ukur, dan konversi satuan m ↔ cm!</p>
+        </div>
+        <div class="inline-flex bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm flex-wrap">
+          <button onclick="setPanjangMode('penggaris')" id="pj-btn-penggaris" class="pj-subbtn px-4 py-2 rounded-xl text-sm font-display font-semibold transition">
+            1. Lab Penggaris
+          </button>
+          <button onclick="setPanjangMode('alat')" id="pj-btn-alat" class="pj-subbtn px-4 py-2 rounded-xl text-sm font-display font-semibold transition">
+            2. Pilih Alat Ukur
+          </button>
+          <button onclick="setPanjangMode('konversi')" id="pj-btn-konversi" class="pj-subbtn px-4 py-2 rounded-xl text-sm font-display font-semibold transition">
+            3. Konversi m ↔ cm
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 3.1: SIMULASI PENGGARIS INTERAKTIF (DRAG & UKUR + MODE JEBAKAN) -->
+      <div id="pj-panel-penggaris" class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setRulerChallengeMode('normal')" id="rmode-normal" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition">
+              📐 Mode Normal (Geser ke 0)
+            </button>
+            <button onclick="setRulerChallengeMode('trap')" id="rmode-trap" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition">
+              ⚠️ Mode Jebakan Ujian (Tidak dari 0!)
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="objectSelect" class="text-xs font-bold text-slate-500">Pilih Benda:</label>
+            <select id="objectSelect" onchange="changeRulerObject()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-sm font-semibold text-slate-700">
+              <option value="0">✏️ Pensil</option>
+              <option value="1">🧼 Penghapus</option>
+              <option value="2">🖍️ Krayon Merah</option>
+              <option value="3">🖊️ Spidol Biru</option>
+              <option value="4">📎 Klip Kertas</option>
+              <option value="5">🪮 Sisir Mini</option>
+            </select>
+            <button onclick="randomRulerChallenge()" class="btn-pop bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl">
+              🎲 Acak
+            </button>
+          </div>
+        </div>
+
+        <!-- Instruksi Dinamis -->
+        <div id="rulerInstruction" class="bg-sky-50 border border-sky-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-sky-900 flex items-center gap-2">
+          <span>👆</span>
+          <span id="rulerInstructionText">Geser benda ke kanan/kiri agar ujung kirinya tepat di angka <strong>0 cm</strong>, lalu tuliskan panjangnya!</span>
+        </div>
+
+        <!-- Area Kanvas SVG Penggaris + Benda -->
+        <div class="ruler-scroll overflow-x-auto pb-2">
+          <div id="rulerStage" class="relative bg-gradient-to-b from-amber-50/60 to-slate-50 border-2 border-slate-200 rounded-3xl p-4 sm:p-6 min-w-[640px]">
+            <!-- SVG Penggaris & Benda Interaktif -->
+            <svg id="rulerSvg" viewBox="0 0 800 230" class="w-full h-auto block select-none touch-drag">
+              <!-- Garis bantu vertikal ujung kiri & kanan benda -->
+              <line id="guideLeft" x1="50" y1="30" x2="50" y2="145" stroke="#ef4444" stroke-width="2" stroke-dasharray="5,4" />
+              <line id="guideRight" x1="372" y1="30" x2="372" y2="145" stroke="#10b981" stroke-width="2" stroke-dasharray="5,4" />
+
+              <!-- Label posisi ujung atas -->
+              <g id="guideLeftBadge">
+                <rect x="26" y="4" width="48" height="22" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.5"/>
+                <text id="guideLeftText" x="50" y="19" text-anchor="middle" font-family="Fredoka" font-size="12" font-weight="700" fill="#b91c1c">0 cm</text>
+              </g>
+              <g id="guideRightBadge">
+                <rect x="348" y="4" width="48" height="22" rx="8" fill="#d1fae5" stroke="#10b981" stroke-width="1.5"/>
+                <text id="guideRightText" x="372" y="19" text-anchor="middle" font-family="Fredoka" font-size="12" font-weight="700" fill="#047857">7 cm</text>
+              </g>
+
+              <!-- Grup Benda yang Bisa Digeser -->
+              <g id="draggableObject" class="cursor-grab active:cursor-grabbing" transform="translate(50, 42)">
+                <!-- Konten SVG benda dirender oleh JS -->
+              </g>
+
+              <!-- Badan Penggaris (0 cm s.d. 15 cm, skala 46px per cm, mulai di x=50) -->
+              <g id="rulerBody" transform="translate(0, 125)">
+                <rect x="24" y="0" width="752" height="84" rx="12" fill="#fde68a" stroke="#d97706" stroke-width="3" />
+                <rect x="24" y="0" width="752" height="14" rx="4" fill="#fcd34d" opacity="0.6" />
+                <!-- Garis & angka skala dirender via JS -->
+                <g id="rulerTicks"></g>
+                <text x="748" y="68" text-anchor="end" font-family="Fredoka" font-size="14" font-weight="700" fill="#92400e">cm</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Tombol Geser Halus (Membantu di HP / Tablet) + Input Jawaban -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <!-- Kontrol Geser untuk Mode Normal -->
+          <div id="nudgeControls" class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-500">Geser Benda:</span>
+            <button onclick="nudgeObject(-1)" class="btn-pop bg-white hover:bg-slate-100 border border-slate-300 px-3 py-2 rounded-xl font-bold text-sm">⬅️ 1 cm</button>
+            <button onclick="alignObjectToZero()" class="btn-pop bg-indigo-100 hover:bg-indigo-200 text-indigo-800 border border-indigo-200 px-3 py-2 rounded-xl font-bold text-xs sm:text-sm">Pas di 0 cm</button>
+            <button onclick="nudgeObject(1)" class="btn-pop bg-white hover:bg-slate-100 border border-slate-300 px-3 py-2 rounded-xl font-bold text-sm">1 cm ➡️</button>
+          </div>
+
+          <!-- Input Panjang Benda -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <label for="rulerAnswerInput" class="font-display font-bold text-slate-700 text-sm sm:text-base">
+              Panjang <span id="currentObjName" class="text-emerald-700">Pensil</span> =
+            </label>
+            <input id="rulerAnswerInput" type="number" min="0" max="20" placeholder="?" class="w-20 text-center font-display text-xl font-bold bg-white border-2 border-emerald-400 rounded-xl py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <span class="font-display font-bold text-slate-600">cm</span>
+            <button onclick="checkRulerAnswer()" class="btn-pop bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-5 py-2.5 rounded-xl shadow-pop-emerald text-sm">
+              ✅ Cek
+            </button>
+          </div>
+        </div>
+
+        <div id="rulerFeedback" class="hidden rounded-2xl p-4 text-sm font-medium animate-fade"></div>
+      </div>
+
+      <!-- SUB-PANEL 3.2: PILIH ALAT UKUR YANG TEPAT -->
+      <div id="pj-panel-alat" class="hidden bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-display text-xl font-bold text-emerald-900">🧰 Kuis Pilih Alat Ukur Panjang yang Tepat</h3>
+            <p class="text-sm text-slate-600">Sesuai hlm. 109–117 Buku Paket: Kapan pakai Penggaris, Meteran, atau Pengukur Tinggi Badan?</p>
+          </div>
+          <div class="text-sm font-bold bg-emerald-50 text-emerald-700 px-3.5 py-1.5 rounded-full border border-emerald-200">
+            Skor: <span id="toolScore">0</span> / <span id="toolTotal">0</span>
+          </div>
+        </div>
+
+        <div class="max-w-xl mx-auto bg-gradient-to-b from-emerald-50/70 to-white border-2 border-emerald-200 rounded-3xl p-6 text-center space-y-5">
+          <div id="toolItemEmoji" class="text-6xl">🚪</div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Benda / Bagian yang Diukur:</div>
+            <div id="toolItemName" class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mt-1">Tinggi Pintu Kelas</div>
+          </div>
+
+          <div class="grid sm:grid-cols-3 gap-3 pt-2">
+            <button onclick="answerToolQuiz('penggaris')" class="btn-pop p-4 rounded-2xl bg-white hover:bg-sky-50 border-2 border-sky-200 hover:border-sky-400 flex flex-col items-center gap-1.5">
+              <span class="text-3xl">📐</span>
+              <span class="font-display font-bold text-sky-900">Penggaris</span>
+              <span class="text-[11px] text-slate-500">Benda pendek (cm)</span>
+            </button>
+            <button onclick="answerToolQuiz('meteran')" class="btn-pop p-4 rounded-2xl bg-white hover:bg-amber-50 border-2 border-amber-200 hover:border-amber-400 flex flex-col items-center gap-1.5">
+              <span class="text-3xl">🎗️</span>
+              <span class="font-display font-bold text-amber-900">Meteran</span>
+              <span class="text-[11px] text-slate-500">Lebih panjang dari penggaris</span>
+            </button>
+            <button onclick="answerToolQuiz('tinggi')" class="btn-pop p-4 rounded-2xl bg-white hover:bg-purple-50 border-2 border-purple-200 hover:border-purple-400 flex flex-col items-center gap-1.5">
+              <span class="text-3xl">🧍</span>
+              <span class="font-display font-bold text-purple-900">Pengukur Tinggi</span>
+              <span class="text-[11px] text-slate-500">Mengukur tinggi badan</span>
+            </button>
+          </div>
+
+          <div id="toolFeedback" class="hidden rounded-2xl p-3.5 text-sm font-medium text-left"></div>
+          <button id="toolNextBtn" onclick="nextToolItem()" class="hidden btn-pop bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-2.5 rounded-xl shadow-pop-emerald text-sm">
+            Benda Selanjutnya →
+          </button>
+        </div>
+      </div>
+
+      <!-- SUB-PANEL 3.3: KONVERSI SATUAN PANJANG (m <-> cm) & SOAL CERITA -->
+      <div id="pj-panel-konversi" class="hidden space-y-6">
+        <!-- Alat Peraga Visual Konversi 1 m = 100 cm -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-emerald-900">🔄 Papan Visual: 1 meter = 100 sentimeter</h3>
+              <p class="text-xs sm:text-sm text-slate-600">Geser penggeser di bawah untuk melihat bagaimana meter (m) berubah menjadi sentimeter (cm)!</p>
+            </div>
+            <div class="bg-emerald-100 text-emerald-900 font-display font-bold text-lg px-4 py-2 rounded-2xl">
+              <span id="visMeterVal">2</span> m <span id="visExtraCmText">35 cm</span> = <span id="visTotalCm" class="text-emerald-700 underline">235 cm</span>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <div>
+              <label class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                <span>Meter (m):</span>
+                <span class="text-emerald-700"><span id="sliderMLabel">2</span> m (= <span id="sliderMCm">200</span> cm)</span>
+              </label>
+              <input id="sliderM" type="range" min="0" max="6" value="2" oninput="updateConversionVisual()" class="w-full accent-emerald-600 cursor-pointer" />
+            </div>
+            <div>
+              <label class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                <span>Tambahan Sentimeter (cm):</span>
+                <span class="text-sky-700"><span id="sliderCmLabel">35</span> cm</span>
+              </label>
+              <input id="sliderCm" type="range" min="0" max="95" step="5" value="35" oninput="updateConversionVisual()" class="w-full accent-sky-600 cursor-pointer" />
+            </div>
+          </div>
+
+          <!-- Balok Visual 100 cm per meter -->
+          <div id="meterBlocksContainer" class="flex flex-wrap gap-2 items-center min-h-[56px]">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+
+        <!-- Latihan Konversi & Operasi Panjang -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-sm font-semibold text-slate-600">Tipe Soal:</span>
+              <select id="convFilter" onchange="generateConvQuestion()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-slate-700">
+                <option value="all">Campuran Semua Tipe</option>
+                <option value="m2cm">Ubah m ke cm (contoh: 4 m = ... cm)</option>
+                <option value="cm2m">Ubah cm ke m (contoh: 700 cm = ... m)</option>
+                <option value="mixed2cm">Campuran ke cm (contoh: 1 m 5 cm = ... cm)</option>
+                <option value="cm2mixed">Urai cm ke m &amp; cm (contoh: 127 cm = ... m ... cm)</option>
+                <option value="ops">Tambah/Kurang Panjang Pita &amp; Kain</option>
+              </select>
+            </div>
+            <div class="text-sm font-bold text-emerald-700 bg-emerald-50 px-3.5 py-1.5 rounded-full">
+              🔥 Beruntun Benar: <span id="convStreak">0</span>
+            </div>
+          </div>
+
+          <div class="max-w-2xl mx-auto text-center space-y-5">
+            <div id="convStoryBox" class="hidden text-left bg-amber-50 border border-amber-200 rounded-2xl p-4 text-sm sm:text-base text-amber-950"></div>
+
+            <div class="bg-gradient-to-b from-emerald-50 to-white border-2 border-emerald-200 rounded-3xl p-6 sm:p-8">
+              <div id="convQuestionDisplay" class="flex flex-wrap items-center justify-center gap-2.5 font-display text-2xl sm:text-4xl font-bold text-emerald-950">
+                <!-- Diisi via JS -->
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button onclick="checkConvAnswer()" class="btn-pop bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-7 py-3 rounded-2xl shadow-pop-emerald text-base">
+                ✅ Cek Jawaban
+              </button>
+              <button onclick="generateConvQuestion()" class="btn-pop bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-4 py-3 rounded-2xl border border-slate-300 text-sm">
+                ⏭️ Soal Baru
+              </button>
+            </div>
+
+            <div id="convFeedback" class="hidden rounded-2xl p-4 text-sm sm:text-base font-medium text-left animate-fade"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 4: TRYOUT SIMULASI SAS (12 SOAL LENGKAP + PEMBAHASAN)        -->
+    <!-- ================================================================ -->
+    <section id="view-tryout" class="view-section hidden space-y-6 animate-fade">
+      <!-- Layar Awal Tryout -->
+      <div id="tryout-intro" class="bg-white rounded-3xl border-2 border-amber-200 p-6 sm:p-10 text-center max-w-2xl mx-auto shadow-sm space-y-5">
+        <div class="text-6xl">🏆</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Tryout Simulasi SAS Matematika</h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Tersedia <strong>12 soal pilihan ganda</strong> (6 soal Bab 2 Kalimat Matematika &amp; 6 soal Bab 3 Pengukuran Panjang) yang disusun sesuai soal Asesmen Buku Paket dan pola jebakan ujian!
+        </p>
+        <div class="grid grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="bg-indigo-50 p-3 rounded-2xl border border-indigo-100">
+            <div class="font-display font-bold text-indigo-800 text-lg">6 Soal</div>
+            <div class="text-slate-600">Kalimat Matematika</div>
+          </div>
+          <div class="bg-emerald-50 p-3 rounded-2xl border border-emerald-100">
+            <div class="font-display font-bold text-emerald-800 text-lg">6 Soal</div>
+            <div class="text-slate-600">Pengukuran Panjang</div>
+          </div>
+          <div class="bg-amber-50 p-3 rounded-2xl border border-amber-100">
+            <div class="font-display font-bold text-amber-800 text-lg">Lengkap</div>
+            <div class="text-slate-600">Nilai &amp; Pembahasan</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button onclick="startTryout(false)" class="btn-pop bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold px-6 py-3.5 rounded-2xl shadow-pop-indigo text-base">
+            🚀 Mulai Santai (Tanpa Waktu)
+          </button>
+          <button onclick="startTryout(true)" class="btn-pop bg-amber-400 hover:bg-amber-300 text-amber-950 font-display font-bold px-6 py-3.5 rounded-2xl shadow-pop-amber text-base">
+            ⏱️ Mulai Mode Ujian (15 Menit)
+          </button>
+        </div>
+      </div>
+
+      <!-- Layar Pengerjaan Tryout -->
+      <div id="tryout-active" class="hidden space-y-5">
+        <!-- Info Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span id="tryoutTopicBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800">Bab 2</span>
+            <span class="font-display font-bold text-slate-700">Soal <span id="tryoutCurrentNum">1</span> dari 12</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="tryoutTimerBadge" class="hidden items-center gap-1.5 bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl font-display font-bold text-sm">
+              <span>⏱️</span>
+              <span id="tryoutTimerText">15:00</span>
+            </div>
+            <button onclick="openScratchpad()" class="bg-sky-50 hover:bg-sky-100 text-sky-700 font-semibold text-xs px-3 py-1.5 rounded-xl border border-sky-200">
+              ✏️ Hitung di Buram
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigator Nomor Soal -->
+        <div id="tryoutNavGrid" class="flex flex-wrap gap-2 justify-center">
+          <!-- 12 tombol nomor diisi via JS -->
+        </div>
+
+        <!-- Kartu Soal -->
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-8 shadow-sm space-y-6 max-w-3xl mx-auto">
+          <div id="tryoutQuestionText" class="text-base sm:text-lg font-semibold text-slate-800 leading-relaxed"></div>
+          <!-- Visual opsional (penggaris SVG / tabel) -->
+          <div id="tryoutVisualSlot" class="hidden"></div>
+
+          <!-- Pilihan Ganda -->
+          <div id="tryoutOptionsGrid" class="grid sm:grid-cols-2 gap-3">
+            <!-- Opsi A-D diisi via JS -->
+          </div>
+
+          <!-- Navigasi Prev / Next / Selesai -->
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+            <button onclick="prevTryoutQuestion()" id="tryoutPrevBtn" class="btn-pop bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-xl text-sm disabled:opacity-40">
+              ← Sebelumnya
+            </button>
+            <div class="flex gap-2">
+              <button onclick="nextTryoutQuestion()" id="tryoutNextBtn" class="btn-pop bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold px-6 py-2.5 rounded-xl shadow-pop-indigo text-sm">
+                Selanjutnya →
+              </button>
+              <button onclick="requestFinishTryout()" id="tryoutSubmitBtn" class="hidden btn-pop bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-6 py-2.5 rounded-xl shadow-pop-emerald text-sm">
+                🏁 Selesai &amp; Lihat Nilai
+              </button>
+            </div>
+          </div>
+
+          <!-- Konfirmasi inline jika masih ada soal kosong (tanpa window.confirm) -->
+          <div id="tryoutConfirmBox" class="hidden bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-sm text-amber-950 font-semibold">
+              ⚠️ Masih ada <span id="tryoutUnansweredCount">0</span> soal yang belum dijawab. Yakin mau langsung mengumpulkan?
+            </div>
+            <div class="flex gap-2">
+              <button onclick="hideFinishConfirm()" class="px-4 py-2 rounded-xl bg-white border border-amber-300 text-amber-900 font-bold text-xs">
+                Cek Lagi
+              </button>
+              <button onclick="finishTryout()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">
+                Ya, Kumpulkan!
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layar Hasil & Pembahasan Tryout -->
+      <div id="tryout-result" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl border-2 border-indigo-200 p-6 sm:p-8 text-center shadow-sm space-y-5 max-w-3xl mx-auto">
+          <div id="resultEmoji" class="text-6xl">🎉</div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Nilai Tryout SAS Kamu</div>
+            <div id="resultScoreBig" class="font-display text-5xl sm:text-6xl font-bold text-indigo-700 mt-1">100</div>
+            <p id="resultMessage" class="text-slate-600 font-medium mt-2"></p>
+          </div>
+
+          <!-- Analisis Per Bab untuk Tutor -->
+          <div class="grid sm:grid-cols-2 gap-4 text-left">
+            <div class="p-4 rounded-2xl bg-indigo-50 border border-indigo-200">
+              <div class="text-xs font-bold text-indigo-600 uppercase">Analisis Bab 2 (Kalimat Matematika)</div>
+              <div class="font-display text-2xl font-bold text-indigo-900 mt-1"><span id="resBab2">0</span> / 6 Benar</div>
+              <div id="resBab2Note" class="text-xs text-indigo-800 mt-1"></div>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+              <div class="text-xs font-bold text-emerald-600 uppercase">Analisis Bab 3 (Pengukuran Panjang)</div>
+              <div class="font-display text-2xl font-bold text-emerald-900 mt-1"><span id="resBab3">0</span> / 6 Benar</div>
+              <div id="resBab3Note" class="text-xs text-emerald-800 mt-1"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="startTryout(false)" class="btn-pop bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold px-6 py-3 rounded-2xl shadow-pop-indigo text-sm">
+              🔄 Ulangi Tryout (Acak Urutan)
+            </button>
+            <button onclick="switchTab('home')" class="btn-pop bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-6 py-3 rounded-2xl text-sm">
+              🏠 Kembali ke Beranda
+            </button>
+          </div>
+        </div>
+
+        <!-- Daftar Pembahasan Lengkap -->
+        <div class="max-w-3xl mx-auto space-y-4">
+          <h3 class="font-display text-xl font-bold text-slate-800">📖 Pembahasan Lengkap Setiap Soal</h3>
+          <div id="tryoutReviewList" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-8 border-t border-slate-200 bg-white/80 py-4 text-center text-xs text-slate-500 px-4">
+    Media Pembelajaran Interaktif Bimbel Kelas 3 SD • Mengacu pada Buku Siswa Matematika SD/MI Kelas III (Kurikulum Merdeka)
+  </footer>
+
+  <!-- ==================== MODAL KERTAS BURAM (PAPAN CORET-CORET) ==================== -->
+  <div id="scratchpadModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-5 py-3.5 bg-sky-50 border-b border-sky-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">✏️</span>
+          <h3 class="font-display font-bold text-sky-900">Kertas Buram (Hitung Susun)</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="setPenColor('#1e293b')" class="w-7 h-7 rounded-full bg-slate-800 border-2 border-white shadow" title="Hitam"></button>
+          <button onclick="setPenColor('#2563eb')" class="w-7 h-7 rounded-full bg-blue-600 border-2 border-white shadow" title="Biru"></button>
+          <button onclick="setPenColor('#dc2626')" class="w-7 h-7 rounded-full bg-red-600 border-2 border-white shadow" title="Merah"></button>
+          <button onclick="clearScratchpad()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100">
+            🗑️ Bersihkan
+          </button>
+          <button onclick="closeScratchpad()" class="px-3 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-bold hover:bg-rose-600">
+            ✕ Tutup
+          </button>
+        </div>
+      </div>
+      <div id="scratchpadWrap" class="relative w-full h-[360px] sm:h-[420px] bg-white" style="background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px); background-size: 24px 24px;">
+        <canvas id="scratchpadCanvas" class="w-full h-full block touch-drag cursor-crosshair"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIKA INTERAKTIF ==================== -->
+  <script>
+    /* =========================================================================
+       1. STATE GLOBAL, EFEK SUARA (WEB AUDIO API), & NOTIFIKASI TOAST
+       ========================================================================= */
+    const appState = {
+      stars: 0,
+      soundEnabled: true,
+      activeTab: 'home',
+      audioCtx: null,
+    };
+
+    /**
+     * Memutar efek suara sintetis ramah anak tanpa bergantung pada file audio eksternal.
+     * @param {'correct'|'wrong'|'click'|'win'} type
+     */
+    function playSound(type) {
+      if (!appState.soundEnabled) return;
+      try {
+        if (!appState.audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          appState.audioCtx = new AudioContextClass();
+        }
+        const ctx = appState.audioCtx;
+        if (ctx.state === 'suspended') ctx.resume();
+
+        const now = ctx.currentTime;
+        const playTone = (freq, start, duration, wave = 'sine', gainVal = 0.14) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(gainVal, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + duration);
+        };
+
+        if (type === 'correct') {
+          playTone(523.25, now, 0.14, 'triangle');        // C5
+          playTone(659.25, now + 0.1, 0.16, 'triangle');  // E5
+          playTone(783.99, now + 0.2, 0.25, 'triangle');  // G5
+        } else if (type === 'wrong') {
+          playTone(260, now, 0.18, 'sawtooth', 0.08);
+          playTone(210, now + 0.15, 0.24, 'sawtooth', 0.08);
+        } else if (type === 'win') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+            playTone(f, now + idx * 0.11, 0.28, 'triangle', 0.16);
+          });
+        } else {
+          playTone(440, now, 0.06, 'sine', 0.06);
+        }
+      } catch (err) {
+        // Abaikan jika browser memblokir audio sebelum interaksi
+      }
+    }
+
+    function toggleSound() {
+      appState.soundEnabled = !appState.soundEnabled;
+      document.getElementById('soundIcon').textContent = appState.soundEnabled ? '🔊' : '🔇';
+      showToast(appState.soundEnabled ? 'Efek suara diaktifkan' : 'Efek suara dimatikan', 'info');
+    }
+
+    function addStars(amount) {
+      appState.stars += amount;
+      const el = document.getElementById('starCount');
+      el.textContent = appState.stars;
+      el.parentElement.classList.remove('animate-bounce-once');
+      void el.parentElement.offsetWidth;
+      el.parentElement.classList.add('animate-bounce-once');
+    }
+
+    function showToast(msg, variant = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-800 text-white',
+      };
+      toast.className = `${colors[variant] || colors.info} px-4 py-2.5 rounded-2xl shadow-lg text-xs sm:text-sm font-semibold animate-fade pointer-events-auto`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
+    }
+
+    /* =========================================================================
+       2. NAVIGASI TAB UTAMA
+       ========================================================================= */
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      playSound('click');
+
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+      const tabColors = {
+        home: 'bg-indigo-600 text-white shadow-sm',
+        kalimat: 'bg-indigo-600 text-white shadow-sm',
+        panjang: 'bg-emerald-600 text-white shadow-sm',
+        tryout: 'bg-amber-500 text-white shadow-sm',
+      };
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.className = 'nav-tab flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-semibold text-sm transition-all bg-slate-100 text-slate-600 hover:bg-slate-200';
+      });
+      const activeBtn = document.getElementById(`tab-${tabName}`);
+      activeBtn.className = `nav-tab flex-shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl font-display font-semibold text-sm transition-all ${tabColors[tabName]}`;
+    }
+
+    /* =========================================================================
+       3. MODUL BAB 2: KALIMAT MATEMATIKA
+       ========================================================================= */
+    let currentPatternIdx = 0;
+    let patternData = { a: 30, b: 20, c: 50 };
+    let patternRevealed = false;
+
+    function setKalimatMode(mode) {
+      playSound('click');
+      ['konsep', 'latihan', 'kemungkinan'].forEach(m => {
+        document.getElementById(`km-panel-${m}`).classList.toggle('hidden', m !== mode);
+        const btn = document.getElementById(`km-btn-${m}`);
+        if (m === mode) {
+          btn.className = 'km-subbtn px-4 py-2 rounded-xl text-sm font-display font-semibold transition bg-indigo-600 text-white shadow-sm';
+        } else {
+          btn.className = 'km-subbtn px-4 py-2 rounded-xl text-sm font-display font-semibold transition text-slate-600 hover:bg-slate-100';
+        }
+      });
+    }
+
+    /**
+     * Memilih salah satu dari 4 pola inti Bab 2 beserta visualisasi Diagram Batang.
+     */
+    function selectPattern(idx, customVals = null) {
+      currentPatternIdx = idx;
+      patternRevealed = false;
+
+      // Nilai default sesuai contoh asli di Buku Paket Matematika Kelas III
+      const defaults = [
+        { a: 30, b: 20, c: 50 }, // 30 + ? = 50 (Galih & Andi hlm 81)
+        { a: 38, b: 16, c: 54 }, // ? + 16 = 54 (Contoh c hlm 83)
+        { a: 80, b: 35, c: 45 }, // 80 - ? = 45 (Pak Slamet hlm 91)
+        { a: 72, b: 45, c: 27 }, // ? - 45 = 27 (Pak Slamet hlm 94)
+      ];
+      patternData = customVals || { ...defaults[idx] };
+
+      // Styling tombol pola
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`pat-btn-${i}`);
+        if (i === idx) {
+          btn.className = i === 3
+            ? 'pat-btn p-3.5 rounded-2xl border-2 text-left transition bg-rose-50 border-rose-500 text-rose-900 shadow-sm'
+            : 'pat-btn p-3.5 rounded-2xl border-2 text-left transition bg-indigo-50 border-indigo-500 text-indigo-900 shadow-sm';
+        } else {
+          btn.className = 'pat-btn p-3.5 rounded-2xl border-2 text-left transition bg-white border-slate-200 text-slate-700 hover:border-indigo-300';
+        }
+      }
+
+      renderPatternView();
+    }
+
+    function randomizePatternExample() {
+      playSound('click');
+      let a, b, c;
+      if (currentPatternIdx === 0 || currentPatternIdx === 1) {
+        a = Math.floor(Math.random() * 45) + 12;
+        b = Math.floor(Math.random() * (95 - a - 10)) + 10;
+        c = a + b;
+      } else {
+        b = Math.floor(Math.random() * 40) + 12;
+        c = Math.floor(Math.random() * (96 - b - 10)) + 10;
+        a = b + c;
+      }
+      selectPattern(currentPatternIdx, { a, b, c });
+    }
+
+    function renderPatternView() {
+      const { a, b, c } = patternData;
+      const emojiEl = document.getElementById('pat-emoji');
+      const badgeEl = document.getElementById('pat-badge');
+      const storyEl = document.getElementById('pat-story');
+      const eqEl = document.getElementById('pat-equation');
+      const p1 = document.getElementById('bar-part1');
+      const p2 = document.getElementById('bar-part2');
+      const whole = document.getElementById('bar-whole');
+      const solBox = document.getElementById('pat-solution-box');
+      const solText = document.getElementById('pat-solution-text');
+      const solCheck = document.getElementById('pat-solution-check');
+      const revBtn = document.getElementById('pat-reveal-btn');
+
+      solBox.classList.toggle('hidden', !patternRevealed);
+      revBtn.textContent = patternRevealed ? '🙈 Sembunyikan Jawaban' : '🔍 Lihat Cara Menghitungnya';
+
+      const qBox = `<span class="inline-block min-w-[54px] px-2 py-0.5 rounded-xl border-2 border-dashed border-rose-500 bg-rose-50 text-rose-600">${patternRevealed ? (currentPatternIdx === 0 ? b : currentPatternIdx === 1 ? a : currentPatternIdx === 2 ? b : a) : '?'}</span>`;
+
+      if (currentPatternIdx === 0) {
+        // a + ? = c
+        emojiEl.textContent = '🔵';
+        badgeEl.textContent = 'Cerita Kelereng Galih & Andi';
+        storyEl.innerHTML = `Galih memiliki <strong>${a} butir</strong> kelereng. Andi juga membawa sejumlah kelereng. Jika digabungkan, jumlah semua kelereng mereka adalah <strong>${c} butir</strong>. Berapa kelereng Andi?`;
+        eqEl.innerHTML = `${a} + ${qBox} = ${c}`;
+
+        const w1 = Math.max(25, Math.min(75, Math.round((a / c) * 100)));
+        p1.style.width = `${w1}%`;
+        p2.style.width = `${100 - w1}%`;
+        p1.className = 'rounded-xl flex flex-col items-center justify-center font-display font-bold text-lg border-2 bg-indigo-100 border-indigo-400 text-indigo-900';
+        p1.innerHTML = `<span>${a}</span><span class="text-[10px] font-sans font-semibold">Galih</span>`;
+        p2.className = 'rounded-xl flex flex-col items-center justify-center font-display font-bold text-lg border-2 bg-rose-50 border-dashed border-rose-400 text-rose-700';
+        p2.innerHTML = `<span>${patternRevealed ? b : '?'}</span><span class="text-[10px] font-sans font-semibold">Andi</span>`;
+        whole.className = 'h-16 w-full rounded-xl flex flex-col items-center justify-center font-display font-bold text-xl border-2 bg-emerald-100 border-emerald-500 text-emerald-900';
+        whole.innerHTML = `<span>${c}</span><span class="text-[10px] font-sans font-semibold">Jumlah Semua</span>`;
+
+        solText.textContent = `${c} − ${a} = ${b}`;
+        solCheck.textContent = `Cek ulang: ${a} + ${b} = ${c} (Benar!)`;
+
+      } else if (currentPatternIdx === 1) {
+        // ? + b = c
+        emojiEl.textContent = '📚';
+        badgeEl.textContent = 'Cerita Penjumlahan (Kotak di Depan)';
+        storyEl.innerHTML = `Di dalam tas ada sejumlah buku tulis. Kemudian Ibu menambahkan <strong>${b} buku</strong> lagi sehingga jumlah seluruh buku menjadi <strong>${c} buku</strong>. Berapa buku mula-mula?`;
+        eqEl.innerHTML = `${qBox} + ${b} = ${c}`;
+
+        const w1 = Math.max(25, Math.min(75, Math.round((a / c) * 100)));
+        p1.style.width = `${w1}%`;
+        p2.style.width = `${100 - w1}%`;
+        p1.className = 'rounded-xl flex flex-col items-center justify-center font-display font-bold text-lg border-2 bg-rose-50 border-dashed border-rose-400 text-rose-700';
+        p1.innerHTML = `<span>${patternRevealed ? a : '?'}</span><span class="text-[10px] font-sans font-semibold">Mula-mula</span>`;
+        p2.className = 'rounded-xl flex flex-col items-center justify-center font-display font-bold text-lg border-2 bg-indigo-100 border-indigo-400 text-indigo-900';
+        p2.innerHTML = `<span>${b}</span><span class="text-[10px] font-sans font-semibold">Ditambah</span>`;
+        whole.className = 'h-16 w-full rounded-xl flex flex-col items-center justify-center font-display font-bold text-xl border-2 bg-emerald-100 border-emerald-500 text-emerald-900';
+        whole.innerHTML = `<span>${c}</span><span class="text-[10px] font-sans font-semibold">Jumlah Semua</span>`;
+
+        solText.textContent = `${c} − ${b} = ${a}`;
+        solCheck.textContent = `Cek ulang: ${a} + ${b} = ${c} (Benar!)`;
+
+      } else if (currentPatternIdx === 2) {
+        // a - ? = c
+        emojiEl.textContent = '🐔';
+        badgeEl.textContent = 'Cerita Peternakan Pak Slamet (1)';
+        storyEl.innerHTML = `Pak Slamet memiliki <strong>${a} ekor</strong> ayam di kandang. Sebagian ayam dijual ke pasar sehingga sisa ayam di kandang tinggal <strong>${c} ekor</strong>. Berapa ayam yang dijual?`;
+        eqEl.innerHTML = `${a} − ${qBox} = ${c}`;
+
+        const w1 = Math.max(25, Math.min(75, Math.round((b / a) * 100)));
+        p1.style.width = `${w1}%`;
+        p2.style.width = `${100 - w1}%`;
+        p1.className = 'rounded-xl flex flex-col items-center justify-center font-display font-bold text-lg border-2 bg-rose-50 border-dashed border-rose-400 text-rose-700';
+        p1.innerHTML = `<span>${patternRevealed ? b : '?'}</span><span class="text-[10px] font-sans font-semibold">Dijual</span>`;
+        p2.className = 'rounded-xl flex flex-col items-center justify-center font-display font-bold text-lg border-2 bg-amber-100 border-amber-400 text-amber-900';
+        p2.innerHTML = `<span>${c}</span><span class="text-[10px] font-sans font-semibold">Sisa</span>`;
+        whole.className = 'h-16 w-full rounded-xl flex flex-col items-center justify-center font-display font-bold text-xl border-2 bg-purple-100 border-purple-500 text-purple-900';
+        whole.innerHTML = `<span>${a}</span><span class="text-[10px] font-sans font-semibold">Ayam Mula-mula</span>`;
+
+        solText.textContent = `${a} − ${c} = ${b}`;
+        solCheck.textContent = `Cek ulang: ${a} − ${b} = ${c} (Benar!)`;
+
+      } else {
+        // ? - b = c
+        emojiEl.textContent = '⚠️';
+        badgeEl.textContent = 'Cerita Pak Slamet (2) • HATI-HATI JEBAKAN!';
+        storyEl.innerHTML = `Pak Slamet menjual <strong>${b} ekor</strong> ayam ke pasar. Sekarang sisa ayam di kandang adalah <strong>${c} ekor</strong>. Berapa banyak ayam Pak Slamet <strong>mula-mula</strong>?`;
+        eqEl.innerHTML = `${qBox} − ${b} = ${c}`;
+
+        const w1 = Math.max(25, Math.min(75, Math.round((b / a) * 100)));
+        p1.style.width = `${w1}%`;
+        p2.style.width = `${100 - w1}%`;
+        p1.className = 'rounded-xl flex flex-col items-center justify-center font-display font-bold text-lg border-2 bg-amber-100 border-amber-400 text-amber-900';
+        p1.innerHTML = `<span>${b}</span><span class="text-[10px] font-sans font-semibold">Dijual</span>`;
+        p2.className = 'rounded-xl flex flex-col items-center justify-center font-display font-bold text-lg border-2 bg-sky-100 border-sky-400 text-sky-900';
+        p2.innerHTML = `<span>${c}</span><span class="text-[10px] font-sans font-semibold">Sisa</span>`;
+        whole.className = 'h-16 w-full rounded-xl flex flex-col items-center justify-center font-display font-bold text-xl border-2 bg-rose-50 border-dashed border-rose-500 text-rose-700';
+        whole.innerHTML = `<span>${patternRevealed ? a : '?'}</span><span class="text-[10px] font-sans font-semibold">Ayam Mula-mula (Paling Besar!)</span>`;
+
+        solText.textContent = `${b} + ${c} = ${a}  (DITAMBAH!)`;
+        solCheck.textContent = `Karena mencari jumlah mula-mula (paling besar), gabungkan yang dijual dan sisa. Cek: ${a} − ${b} = ${c} (Benar!)`;
+      }
+    }
+
+    function togglePatternSolution() {
+      playSound('click');
+      patternRevealed = !patternRevealed;
+      renderPatternView();
+    }
+
+    /* --- Sub-panel 2.2: Latihan Kilat Kalimat Matematika --- */
+    let currentKmQ = null;
+    let kmStreak = 0;
+    let kmAnswered = false;
+
+    const kmStoryTemplates = [
+      (a, b, c) => ({
+        type: 0,
+        story: `Pak Budi panen durian dan meletakkannya di dua keranjang. Keranjang pertama berisi <strong>${a} buah</strong>. Jika jumlah seluruh durian adalah <strong>${c} buah</strong>, berapa durian di keranjang kedua?`
+      }),
+      (a, b, c) => ({
+        type: 1,
+        story: `Galih menyimpan sejumlah kelereng di rumah. Lalu ia membeli <strong>${b} kelereng</strong> lagi sehingga kelerengnya sekarang berjumlah <strong>${c} butir</strong>. Berapa kelereng Galih semula?`
+      }),
+      (a, b, c) => ({
+        type: 2,
+        story: `Di perpustakaan terdapat <strong>${a} buah</strong> buku cerita. Sebagian buku dipinjam oleh siswa sehingga sisa buku di rak tinggal <strong>${c} buah</strong>. Berapa buku yang dipinjam?`
+      }),
+      (a, b, c) => ({
+        type: 3,
+        story: `Ibu membagikan <strong>${b} lembar</strong> kertas HVS kepada siswa kelas 3. Ternyata masih ada sisa <strong>${c} lembar</strong> kertas di meja Ibu. Berapa banyak kertas HVS mula-mula?`
+      }),
+    ];
+
+    function generateKmQuestion() {
+      const filter = document.getElementById('kmFilter').value;
+      kmAnswered = false;
+      document.getElementById('kmFeedback').classList.add('hidden');
+      document.getElementById('kmHintBox').classList.add('hidden');
+
+      let type;
+      if (filter === 'add') type = Math.random() < 0.5 ? 0 : 1;
+      else if (filter === 'sub') type = Math.random() < 0.5 ? 2 : 3;
+      else if (filter === 'trap') type = 3;
+      else type = Math.floor(Math.random() * 4);
+
+      let a, b, c, ans, hint, op, missingPos;
+      if (type === 0 || type === 1) {
+        a = Math.floor(Math.random() * 48) + 11;
+        b = Math.floor(Math.random() * (98 - a - 9)) + 9;
+        c = a + b;
+        op = '+';
+        if (type === 0) {
+          missingPos = 'mid';
+          ans = b;
+          hint = `Jumlah seluruhnya adalah <strong>${c}</strong>, dan satu bagiannya <strong>${a}</strong>. Kurangi total dengan bagian yang diketahui: <strong>${c} − ${a}</strong>.`;
+        } else {
+          missingPos = 'first';
+          ans = a;
+          hint = `Jumlah seluruhnya adalah <strong>${c}</strong>, dan satu bagiannya <strong>${b}</strong>. Kurangi total dengan bagian yang diketahui: <strong>${c} − ${b}</strong>.`;
+        }
+      } else {
+        b = Math.floor(Math.random() * 42) + 12;
+        c = Math.floor(Math.random() * (98 - b - 10)) + 10;
+        a = b + c;
+        op = '−';
+        if (type === 2) {
+          missingPos = 'mid';
+          ans = b;
+          hint = `Bilangan mula-mula (terbesar) adalah <strong>${a}</strong>, sisanya <strong>${c}</strong>. Untuk mencari yang diambil/berkurang: <strong>${a} − ${c}</strong>.`;
+        } else {
+          missingPos = 'first';
+          ans = a;
+          hint = `⚠️ Hati-hati! Kotak kosong di depan pengurangan artinya kita mencari bilangan <strong>mula-mula (paling besar)</strong>. Jadi <strong>TAMBAHKAN</strong> kedua bilangan: <strong>${b} + ${c}</strong>!`;
+        }
+      }
+
+      let story = null;
+      if (filter === 'story' || (filter === 'all' && Math.random() < 0.35)) {
+        story = kmStoryTemplates[type](a, b, c).story;
+      }
+
+      currentKmQ = { type, a, b, c, op, missingPos, ans, hint, story };
+
+      const storyBox = document.getElementById('kmStoryBox');
+      if (story) {
+        storyBox.innerHTML = `📖 <strong>Soal Cerita:</strong> ${story}`;
+        storyBox.classList.remove('hidden');
+      } else {
+        storyBox.classList.add('hidden');
+      }
+
+      const inputHtml = `<input id="kmUserInput" type="number" placeholder="?" class="w-24 sm:w-28 text-center font-display text-3xl sm:text-4xl font-bold bg-white border-4 border-indigo-400 rounded-2xl py-2 text-indigo-900 focus:outline-none focus:ring-4 focus:ring-indigo-200" onkeydown="if(event.key==='Enter') checkKmAnswer()" />`;
+
+      const display = document.getElementById('kmEquationDisplay');
+      if (missingPos === 'first') {
+        display.innerHTML = `${inputHtml} <span>${op}</span> <span>${b}</span> <span>=</span> <span>${c}</span>`;
+      } else {
+        display.innerHTML = `<span>${a}</span> <span>${op}</span> ${inputHtml} <span>=</span> <span>${c}</span>`;
+      }
+
+      setTimeout(() => {
+        const inp = document.getElementById('kmUserInput');
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function showKmHint() {
+      playSound('click');
+      const box = document.getElementById('kmHintBox');
+      document.getElementById('kmHintText').innerHTML = currentKmQ.hint;
+      box.classList.remove('hidden');
+    }
+
+    function checkKmAnswer() {
+      const inp = document.getElementById('kmUserInput');
+      const raw = inp.value.trim();
+      const fb = document.getElementById('kmFeedback');
+
+      if (raw === '') {
+        showToast('Ketik angkanya dulu di dalam kotak ya!', 'error');
+        inp.focus();
+        return;
+      }
+
+      const val = parseInt(raw, 10);
+      fb.classList.remove('hidden');
+
+      if (val === currentKmQ.ans) {
+        playSound('correct');
+        if (!kmAnswered) {
+          kmStreak++;
+          addStars(1);
+          kmAnswered = true;
+        }
+        document.getElementById('kmStreak').textContent = kmStreak;
+        fb.className = 'rounded-2xl p-4 text-sm sm:text-base font-semibold bg-emerald-50 border-2 border-emerald-300 text-emerald-900 animate-fade';
+        fb.innerHTML = `🎉 <strong>Hebat! Jawabanmu tepat (${currentKmQ.ans})!</strong><br/><span class="text-xs sm:text-sm font-normal">${currentKmQ.a} ${currentKmQ.op} ${currentKmQ.b} = ${currentKmQ.c} (+1 ⭐)</span>`;
+      } else {
+        playSound('wrong');
+        kmStreak = 0;
+        document.getElementById('kmStreak').textContent = 0;
+        let extraTip = '';
+        if (currentKmQ.type === 3 && val === Math.abs(currentKmQ.b - currentKmQ.c)) {
+          extraTip = `<br/>⚠️ <em>Kamu tadi mengurangkan, padahal kotak kosong di paling depan pengurangan harus <strong>DITAMBAH</strong> (${currentKmQ.b} + ${currentKmQ.c})!</em>`;
+        }
+        fb.className = 'rounded-2xl p-4 text-sm sm:text-base font-medium bg-rose-50 border-2 border-rose-300 text-rose-900 animate-fade';
+        fb.innerHTML = `😅 <strong>Belum tepat.</strong> Coba hitung lagi ya!${extraTip}<br/><span class="text-xs sm:text-sm">Klik tombol <strong>💡 Petunjuk</strong> jika butuh bantuan.</span>`;
+      }
+    }
+
+    /* --- Sub-panel 2.3: Tantangan 5 Kemungkinan --- */
+    let possMode = 'add';
+    const possTarget = { add: 95, sub: 40 };
+
+    function setupPossibilityChallenge(mode) {
+      possMode = mode;
+      playSound('click');
+
+      document.getElementById('poss-add-btn').className = mode === 'add'
+        ? 'px-4 py-2 rounded-xl text-sm font-bold border-2 bg-indigo-600 text-white border-indigo-600'
+        : 'px-4 py-2 rounded-xl text-sm font-bold border-2 bg-white text-slate-600 border-slate-200';
+      document.getElementById('poss-sub-btn').className = mode === 'sub'
+        ? 'px-4 py-2 rounded-xl text-sm font-bold border-2 bg-purple-600 text-white border-purple-600'
+        : 'px-4 py-2 rounded-xl text-sm font-bold border-2 bg-white text-slate-600 border-slate-200';
+
+      const prompt = document.getElementById('possPrompt');
+      const tbody = document.getElementById('possTableBody');
+      document.getElementById('possFeedback').classList.add('hidden');
+
+      if (mode === 'add') {
+        prompt.innerHTML = `🎬 <strong>Cerita Bioskop (hlm. 86):</strong> Jumlah tiket bioskop yang terjual hari ini adalah <strong>95 lembar</strong>. Tuliskan <strong>5 kemungkinan berbeda</strong> banyak penonton laki-laki dan perempuan!`;
+        document.getElementById('possCol1').textContent = 'Penonton Laki-laki';
+        document.getElementById('possCol2').textContent = 'Penonton Perempuan';
+        document.getElementById('possCol3').textContent = 'Jumlah (95)';
+      } else {
+        prompt.innerHTML = `📺 <strong>Cerita Toko Elektronik (hlm. 98):</strong> Di toko tersedia <strong>40 buah</strong> televisi. Sebagian terjual dan sisanya masih ada di toko. Tuliskan <strong>5 kemungkinan berbeda</strong> banyak TV terjual dan sisa TV!`;
+        document.getElementById('possCol1').textContent = 'Jumlah TV (40)';
+        document.getElementById('possCol2').textContent = 'TV Terjual';
+        document.getElementById('possCol3').textContent = 'Sisa TV';
+      }
+
+      tbody.innerHTML = '';
+      for (let i = 1; i <= 5; i++) {
+        const row = document.createElement('tr');
+        if (mode === 'add') {
+          row.innerHTML = `
+            <td class="p-2.5 font-bold text-slate-500">${i}</td>
+            <td class="p-2.5"><input id="p-a-${i}" type="number" min="1" max="94" placeholder="..." class="w-20 text-center font-bold border-2 border-slate-200 rounded-xl py-1.5 focus:border-indigo-400 focus:outline-none"/></td>
+            <td class="p-2.5 font-display font-bold text-indigo-600 text-lg">+</td>
+            <td class="p-2.5"><input id="p-b-${i}" type="number" min="1" max="94" placeholder="..." class="w-20 text-center font-bold border-2 border-slate-200 rounded-xl py-1.5 focus:border-indigo-400 focus:outline-none"/></td>
+            <td class="p-2.5 font-bold text-slate-400">=</td>
+            <td class="p-2.5 font-display font-bold text-indigo-900 text-lg">95</td>
+            <td id="p-stat-${i}" class="p-2.5 text-lg">⬜</td>
+          `;
+        } else {
+          row.innerHTML = `
+            <td class="p-2.5 font-bold text-slate-500">${i}</td>
+            <td class="p-2.5 font-display font-bold text-purple-900 text-lg">40</td>
+            <td class="p-2.5 font-display font-bold text-purple-600 text-lg">−</td>
+            <td class="p-2.5"><input id="p-a-${i}" type="number" min="1" max="39" placeholder="..." class="w-20 text-center font-bold border-2 border-slate-200 rounded-xl py-1.5 focus:border-purple-400 focus:outline-none"/></td>
+            <td class="p-2.5 font-bold text-slate-400">=</td>
+            <td class="p-2.5"><input id="p-b-${i}" type="number" min="1" max="39" placeholder="..." class="w-20 text-center font-bold border-2 border-slate-200 rounded-xl py-1.5 focus:border-purple-400 focus:outline-none"/></td>
+            <td id="p-stat-${i}" class="p-2.5 text-lg">⬜</td>
+          `;
+        }
+        tbody.appendChild(row);
+      }
+    }
+
+    function fillPossibilityExample() {
+      playSound('click');
+      if (possMode === 'add') {
+        document.getElementById('p-a-1').value = 50;
+        document.getElementById('p-b-1').value = 45;
+      } else {
+        document.getElementById('p-a-1').value = 15;
+        document.getElementById('p-b-1').value = 25;
+      }
+      showToast('Contoh baris 1 terisi! Coba buat 4 kemungkinan lain yang berbeda.', 'info');
+    }
+
+    function checkPossibilities() {
+      const seen = new Set();
+      let validCount = 0;
+      let dupFound = false;
+
+      for (let i = 1; i <= 5; i++) {
+        const a = parseInt(document.getElementById(`p-a-${i}`).value, 10);
+        const b = parseInt(document.getElementById(`p-b-${i}`).value, 10);
+        const stat = document.getElementById(`p-stat-${i}`);
+
+        if (isNaN(a) || isNaN(b) || a < 0 || b < 0) {
+          stat.textContent = '⬜';
+          continue;
+        }
+
+        const key = `${a}-${b}`;
+        const isCorrect = possMode === 'add' ? (a + b === 95) : (40 - a === b);
+
+        if (isCorrect && !seen.has(key)) {
+          seen.add(key);
+          validCount++;
+          stat.textContent = '✅';
+        } else if (isCorrect && seen.has(key)) {
+          dupFound = true;
+          stat.textContent = '🔁';
+        } else {
+          stat.textContent = '❌';
+        }
+      }
+
+      const fb = document.getElementById('possFeedback');
+      fb.classList.remove('hidden');
+      if (validCount === 5) {
+        playSound('win');
+        addStars(3);
+        fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-emerald-50 border-2 border-emerald-300 text-emerald-900';
+        fb.textContent = '🌟 Luar biasa! Semua 5 kemungkinan berbeda dan benar semua! (+3 ⭐)';
+      } else {
+        playSound('wrong');
+        fb.className = 'rounded-2xl p-4 text-sm font-semibold bg-amber-50 border-2 border-amber-300 text-amber-950';
+        fb.textContent = `Baru ${validCount} dari 5 baris yang tepat${dupFound ? ' (ada pasangan yang sama/duplikat bertanda 🔁)' : ''}. Lengkapi dan cek lagi ya!`;
+      }
+    }
+
+    /* =========================================================================
+       4. MODUL BAB 3: PENGUKURAN PANJANG
+       ========================================================================= */
+    function setPanjangMode(mode) {
+      playSound('click');
+      ['penggaris', 'alat', 'konversi'].forEach(m => {
+        document.getElementById(`pj-panel-${m}`).classList.toggle('hidden', m !== mode);
+        const btn = document.getElementById(`pj-btn-${m}`);
+        if (m === mode) {
+          btn.className = 'pj-subbtn px-4 py-2 rounded-xl text-sm font-display font-semibold transition bg-emerald-600 text-white shadow-sm';
+        } else {
+          btn.className = 'pj-subbtn px-4 py-2 rounded-xl text-sm font-display font-semibold transition text-slate-600 hover:bg-slate-100';
+        }
+      });
+    }
+
+    /* --- Sub-panel 3.1: Simulasi Penggaris Interaktif --- */
+    const PX_PER_CM = 46;
+    const RULER_ORIGIN_X = 50; // x = 50 adalah angka 0 cm
+    const MAX_RULER_CM = 15;
+
+    const rulerObjects = [
+      { name: 'Pensil', lengthCm: 7, render: (w) => `
+          <rect x="0" y="14" width="${w - 28}" height="28" rx="4" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>
+          <rect x="0" y="23" width="${w - 28}" height="10" fill="#f59e0b"/>
+          <rect x="0" y="14" width="18" height="28" rx="4" fill="#f472b6" stroke="#be185d" stroke-width="2"/>
+          <rect x="16" y="14" width="10" height="28" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+          <polygon points="${w - 28},14 ${w},28 ${w - 28},42" fill="#fde68a" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/>
+          <polygon points="${w - 10},23 ${w},28 ${w - 10},33" fill="#1e293b"/>
+        `
+      },
+      { name: 'Penghapus', lengthCm: 4, render: (w) => `
+          <rect x="0" y="12" width="${w}" height="34" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2.5"/>
+          <rect x="0" y="12" width="${w * 0.55}" height="34" rx="8" fill="#38bdf8" stroke="#0284c7" stroke-width="2.5"/>
+          <text x="${w * 0.27}" y="33" text-anchor="middle" font-family="Fredoka" font-size="11" fill="#fff" font-weight="700">ERASER</text>
+        `
+      },
+      { name: 'Krayon Merah', lengthCm: 6, render: (w) => `
+          <rect x="0" y="16" width="${w - 24}" height="26" rx="4" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
+          <rect x="26" y="16" width="${w - 76}" height="26" fill="#fca5a5" stroke="#991b1b" stroke-width="2"/>
+          <line x1="36" y1="16" x2="36" y2="42" stroke="#1e293b" stroke-width="3"/>
+          <line x1="${w - 60}" y1="16" x2="${w - 60}" y2="42" stroke="#1e293b" stroke-width="3"/>
+          <polygon points="${w - 24},18 ${w},25 ${w},33 ${w - 24},40" fill="#dc2626" stroke="#991b1b" stroke-width="2.5" stroke-linejoin="round"/>
+        `
+      },
+      { name: 'Spidol Biru', lengthCm: 9, render: (w) => `
+          <rect x="0" y="14" width="${w - 48}" height="30" rx="8" fill="#f8fafc" stroke="#1d4ed8" stroke-width="2.5"/>
+          <rect x="0" y="14" width="22" height="30" rx="6" fill="#2563eb" stroke="#1d4ed8" stroke-width="2.5"/>
+          <rect x="${w - 50}" y="14" width="38" height="30" rx="4" fill="#2563eb" stroke="#1d4ed8" stroke-width="2.5"/>
+          <polygon points="${w - 12},21 ${w},25 ${w},33 ${w - 12},37" fill="#1e3a8a"/>
+          <text x="${(w - 48) / 2 + 8}" y="33" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#1d4ed8" font-weight="700">SPIDOL</text>
+        `
+      },
+      { name: 'Klip Kertas', lengthCm: 3, render: (w) => `
+          <rect x="2" y="14" width="${w - 4}" height="30" rx="15" fill="none" stroke="#64748b" stroke-width="6"/>
+          <rect x="14" y="21" width="${w - 28}" height="16" rx="8" fill="none" stroke="#94a3b8" stroke-width="4.5"/>
+        `
+      },
+      { name: 'Sisir Mini', lengthCm: 8, render: (w) => {
+          let teeth = '';
+          const step = 12;
+          for (let tx = 14; tx < w - 12; tx += step) {
+            teeth += `<rect x="${tx}" y="26" width="5" height="22" rx="2" fill="#a855f7"/>`;
+          }
+          return `
+            <rect x="0" y="10" width="${w}" height="18" rx="9" fill="#9333ea" stroke="#6b21a8" stroke-width="2.5"/>
+            ${teeth}
+          `;
+        }
+      }
+    ];
+
+    const rulerState = {
+      mode: 'normal', // 'normal' atau 'trap'
+      objIdx: 0,
+      startCm: 3,     // posisi ujung kiri benda dalam cm
+      isDragging: false,
+      dragOffsetPx: 0,
+      solvedCurrent: false,
+    };
+
+    function buildRulerTicks() {
+      const g = document.getElementById('rulerTicks');
+      g.innerHTML = '';
+      for (let mm = 0; mm <= MAX_RULER_CM * 10; mm++) {
+        const x = RULER_ORIGIN_X + (mm / 10) * PX_PER_CM;
+        const isCm = mm % 10 === 0;
+        const isHalf = mm % 5 === 0 && !isCm;
+        const h = isCm ? 30 : isHalf ? 20 : 12;
+        const sw = isCm ? 2.5 : isHalf ? 1.5 : 1;
+        const col = isCm ? '#78350f' : '#b45309';
+        g.innerHTML += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke="${col}" stroke-width="${sw}" />`;
+        if (isCm) {
+          const cmVal = mm / 10;
+          g.innerHTML += `<text x="${x}" y="52" text-anchor="middle" font-family="Fredoka" font-size="16" font-weight="700" fill="#78350f">${cmVal}</text>`;
+        }
+      }
+    }
+
+    function setRulerChallengeMode(mode) {
+      rulerState.mode = mode;
+      rulerState.solvedCurrent = false;
+      playSound('click');
+
+      document.getElementById('rmode-normal').className = mode === 'normal'
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 bg-emerald-600 text-white border-emerald-600'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 bg-white text-slate-600 border-slate-200';
+      document.getElementById('rmode-trap').className = mode === 'trap'
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 bg-rose-600 text-white border-rose-600'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 bg-white text-slate-600 border-slate-200';
+
+      const instrText = document.getElementById('rulerInstructionText');
+      const instrBox = document.getElementById('rulerInstruction');
+      const nudge = document.getElementById('nudgeControls');
+
+      if (mode === 'normal') {
+        instrBox.className = 'bg-sky-50 border border-sky-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-sky-900 flex items-center gap-2';
+        instrText.innerHTML = 'Geser benda agar ujung kirinya tepat di angka <strong>0 cm</strong>, lalu baca angka ujung kanannya!';
+        nudge.classList.remove('hidden');
+        rulerState.startCm = Math.min(3, MAX_RULER_CM - rulerObjects[rulerState.objIdx].lengthCm);
+      } else {
+        instrBox.className = 'bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3 text-xs sm:text-sm text-rose-900 flex items-center gap-2';
+        instrText.innerHTML = '<strong>⚠️ Mode Jebakan Ujian:</strong> Benda terkunci dan TIDAK dimulai dari angka 0 cm! Hitung panjang sebenarnya dengan <em>Ujung Kanan − Ujung Kiri</em>.';
+        nudge.classList.add('hidden');
+        const maxStart = MAX_RULER_CM - rulerObjects[rulerState.objIdx].lengthCm;
+        rulerState.startCm = Math.max(1, Math.min(maxStart, Math.floor(Math.random() * maxStart) + 1));
+      }
+
+      document.getElementById('rulerFeedback').classList.add('hidden');
+      document.getElementById('rulerAnswerInput').value = '';
+      renderRulerObject();
+    }
+
+    function changeRulerObject() {
+      rulerState.objIdx = parseInt(document.getElementById('objectSelect').value, 10);
+      rulerState.solvedCurrent = false;
+      const obj = rulerObjects[rulerState.objIdx];
+      const maxStart = MAX_RULER_CM - obj.lengthCm;
+
+      if (rulerState.mode === 'trap') {
+        rulerState.startCm = Math.max(1, Math.min(maxStart, Math.floor(Math.random() * maxStart) + 1));
+      } else {
+        rulerState.startCm = Math.min(2, maxStart);
+      }
+      document.getElementById('rulerFeedback').classList.add('hidden');
+      document.getElementById('rulerAnswerInput').value = '';
+      renderRulerObject();
+    }
+
+    function randomRulerChallenge() {
+      playSound('click');
+      const nextIdx = (rulerState.objIdx + 1 + Math.floor(Math.random() * (rulerObjects.length - 1))) % rulerObjects.length;
+      document.getElementById('objectSelect').value = nextIdx;
+      changeRulerObject();
+    }
+
+    function renderRulerObject() {
+      const obj = rulerObjects[rulerState.objIdx];
+      const widthPx = obj.lengthCm * PX_PER_CM;
+      const leftX = RULER_ORIGIN_X + rulerState.startCm * PX_PER_CM;
+      const rightX = leftX + widthPx;
+      const endCm = rulerState.startCm + obj.lengthCm;
+
+      const group = document.getElementById('draggableObject');
+      group.setAttribute('transform', `translate(${leftX}, 42)`);
+      group.innerHTML = obj.render(widthPx);
+      group.style.cursor = rulerState.mode === 'trap' ? 'not-allowed' : 'grab';
+
+      // Perbarui garis panduan & badge angka
+      document.getElementById('guideLeft').setAttribute('x1', leftX);
+      document.getElementById('guideLeft').setAttribute('x2', leftX);
+      document.getElementById('guideRight').setAttribute('x1', rightX);
+      document.getElementById('guideRight').setAttribute('x2', rightX);
+
+      document.getElementById('guideLeftBadge').setAttribute('transform', `translate(${leftX - 50}, 0)`);
+      document.getElementById('guideLeftText').textContent = `${rulerState.startCm} cm`;
+
+      document.getElementById('guideRightBadge').setAttribute('transform', `translate(${rightX - 372}, 0)`);
+      document.getElementById('guideRightText').textContent = `${endCm} cm`;
+
+      document.getElementById('currentObjName').textContent = obj.name;
+    }
+
+    function nudgeObject(delta) {
+      if (rulerState.mode === 'trap') return;
+      const obj = rulerObjects[rulerState.objIdx];
+      const maxStart = MAX_RULER_CM - obj.lengthCm;
+      rulerState.startCm = Math.max(0, Math.min(maxStart, rulerState.startCm + delta));
+      playSound('click');
+      renderRulerObject();
+    }
+
+    function alignObjectToZero() {
+      if (rulerState.mode === 'trap') return;
+      rulerState.startCm = 0;
+      playSound('click');
+      renderRulerObject();
+    }
+
+    // Event Pointer (Mouse & Touch) untuk menggeser benda pada penggaris SVG
+    function initRulerDragging() {
+      const svg = document.getElementById('rulerSvg');
+      const objGroup = document.getElementById('draggableObject');
+
+      const getSvgX = (clientX) => {
+        const pt = svg.createSVGPoint();
+        pt.x = clientX;
+        pt.y = 0;
+        return pt.matrixTransform(svg.getScreenCTM().inverse()).x;
+      };
+
+      objGroup.addEventListener('pointerdown', (e) => {
+        if (rulerState.mode === 'trap') {
+          showToast('Di Mode Jebakan, benda terkunci! Hitung: Ujung Kanan − Ujung Kiri.', 'info');
+          return;
+        }
+        rulerState.isDragging = true;
+        const svgX = getSvgX(e.clientX);
+        const currentLeftX = RULER_ORIGIN_X + rulerState.startCm * PX_PER_CM;
+        rulerState.dragOffsetPx = svgX - currentLeftX;
+        objGroup.setPointerCapture(e.pointerId);
+      });
+
+      svg.addEventListener('pointermove', (e) => {
+        if (!rulerState.isDragging) return;
+        const svgX = getSvgX(e.clientX);
+        const newLeftX = svgX - rulerState.dragOffsetPx;
+        const obj = rulerObjects[rulerState.objIdx];
+        const maxStart = MAX_RULER_CM - obj.lengthCm;
+        const snappedCm = Math.round((newLeftX - RULER_ORIGIN_X) / PX_PER_CM);
+        const clamped = Math.max(0, Math.min(maxStart, snappedCm));
+        if (clamped !== rulerState.startCm) {
+          rulerState.startCm = clamped;
+          renderRulerObject();
+        }
+      });
+
+      const stopDrag = () => { rulerState.isDragging = false; };
+      svg.addEventListener('pointerup', stopDrag);
+      svg.addEventListener('pointercancel', stopDrag);
+    }
+
+    function checkRulerAnswer() {
+      const inp = document.getElementById('rulerAnswerInput');
+      const raw = inp.value.trim();
+      const fb = document.getElementById('rulerFeedback');
+      const obj = rulerObjects[rulerState.objIdx];
+      const endCm = rulerState.startCm + obj.lengthCm;
+
+      if (raw === '') {
+        showToast('Isi angka panjang bendanya dulu ya!', 'error');
+        return;
+      }
+
+      const val = parseInt(raw, 10);
+      fb.classList.remove('hidden');
+
+      if (val === obj.lengthCm) {
+        playSound('correct');
+        if (!rulerState.solvedCurrent) {
+          addStars(1);
+          rulerState.solvedCurrent = true;
+        }
+        const explain = rulerState.startCm === 0
+          ? `Ujung kiri di <strong>0 cm</strong> dan ujung kanan di <strong>${endCm} cm</strong>, jadi panjangnya tepat <strong>${obj.lengthCm} cm</strong>!`
+          : `Ujung kanan (<strong>${endCm} cm</strong>) − Ujung kiri (<strong>${rulerState.startCm} cm</strong>) = <strong>${obj.lengthCm} cm</strong>. Kamu tidak terjebak!`;
+        fb.className = 'rounded-2xl p-4 text-sm font-medium bg-emerald-50 border-2 border-emerald-300 text-emerald-900 animate-fade';
+        fb.innerHTML = `🎉 <strong>Benar sekali!</strong> ${explain} (+1 ⭐)`;
+      } else {
+        playSound('wrong');
+        let trapHint = '';
+        if (rulerState.startCm > 0 && val === endCm) {
+          trapHint = `<br/>⚠️ <strong>Awas Jebakan!</strong> Kamu membaca angka ujung kanan (${endCm} cm), padahal ujung kiri benda ada di angka <strong>${rulerState.startCm} cm</strong> (bukan 0)! Kurangkan: <strong>${endCm} − ${rulerState.startCm}</strong>.`;
+        }
+        fb.className = 'rounded-2xl p-4 text-sm font-medium bg-rose-50 border-2 border-rose-300 text-rose-900 animate-fade';
+        fb.innerHTML = `😅 <strong>Belum tepat.</strong> Perhatikan lagi posisi ujung kiri dan ujung kanan ${obj.name}.${trapHint}`;
+      }
+    }
+
+    /* --- Sub-panel 3.2: Kuis Pilih Alat Ukur --- */
+    const toolQuizItems = [
+      { name: 'Panjang Pensil', emoji: '✏️', answer: 'penggaris', reason: 'Pensil termasuk benda pendek (kurang dari 30 cm), jadi tepat diukur dengan penggaris.' },
+      { name: 'Tinggi Pintu Kelas', emoji: '🚪', answer: 'meteran', reason: 'Pintu lebih panjang daripada penggaris, sehingga tepat diukur dengan meteran (meteran gulung).' },
+      { name: 'Tinggi Badan Meutia', emoji: '🧍‍♀️', answer: 'tinggi', reason: 'Tinggi badan manusia diukur dengan pengukur tinggi badan (stadiometer).' },
+      { name: 'Panjang Buku Tulis', emoji: '📓', answer: 'penggaris', reason: 'Buku tulis panjangnya sekitar 21 cm, mudah diukur memakai penggaris.' },
+      { name: 'Panjang Meja Guru', emoji: '🪑', answer: 'meteran', reason: 'Panjang meja melebihi panjang penggaris biasa, jadi gunakan meteran.' },
+      { name: 'Panjang Papan Tulis', emoji: '🧑‍🏫', answer: 'meteran', reason: 'Papan tulis sangat panjang (sekitar 2–3 meter), maka diukur memakai meteran.' },
+      { name: 'Panjang Jari Tengah', emoji: '🖐️', answer: 'penggaris', reason: 'Jari tangan sangat pendek (satuan cm), cukup diukur memakai penggaris.' },
+      { name: 'Lingkar Perut / Pinggang', emoji: '👕', answer: 'meteran', reason: 'Lingkar perut melingkar dan lentur, diukur menggunakan meteran pita (meteran baju).' },
+      { name: 'Panjang Penghapus', emoji: '🧼', answer: 'penggaris', reason: 'Penghapus benda kecil dan pendek, tepat diukur dengan penggaris.' },
+      { name: 'Panjang Pagar Sekolah', emoji: '🏫', answer: 'meteran', reason: 'Pagar sangat panjang, sehingga harus menggunakan meteran gulung.' },
+    ];
+
+    let toolQuizIdx = 0;
+    let toolScore = 0;
+    let toolAnswered = false;
+
+    function renderToolItem() {
+      const item = toolQuizItems[toolQuizIdx];
+      toolAnswered = false;
+      document.getElementById('toolItemEmoji').textContent = item.emoji;
+      document.getElementById('toolItemName').textContent = item.name;
+      document.getElementById('toolTotal').textContent = toolQuizItems.length;
+      document.getElementById('toolScore').textContent = toolScore;
+      document.getElementById('toolFeedback').classList.add('hidden');
+      document.getElementById('toolNextBtn').classList.add('hidden');
+    }
+
+    function answerToolQuiz(choice) {
+      if (toolAnswered) return;
+      toolAnswered = true;
+      const item = toolQuizItems[toolQuizIdx];
+      const fb = document.getElementById('toolFeedback');
+      fb.classList.remove('hidden');
+
+      if (choice === item.answer) {
+        playSound('correct');
+        toolScore++;
+        addStars(1);
+        document.getElementById('toolScore').textContent = toolScore;
+        fb.className = 'rounded-2xl p-3.5 text-sm font-medium text-left bg-emerald-50 border border-emerald-300 text-emerald-900';
+        fb.innerHTML = `✅ <strong>Tepat!</strong> ${item.reason} (+1 ⭐)`;
+      } else {
+        playSound('wrong');
+        fb.className = 'rounded-2xl p-3.5 text-sm font-medium text-left bg-rose-50 border border-rose-300 text-rose-900';
+        fb.innerHTML = `❌ <strong>Kurang tepat.</strong> ${item.reason}`;
+      }
+
+      const nextBtn = document.getElementById('toolNextBtn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = toolQuizIdx === toolQuizItems.length - 1 ? '🔄 Ulangi Kuis Alat Ukur' : 'Benda Selanjutnya →';
+    }
+
+    function nextToolItem() {
+      playSound('click');
+      if (toolQuizIdx === toolQuizItems.length - 1) {
+        toolQuizIdx = 0;
+        toolScore = 0;
+      } else {
+        toolQuizIdx++;
+      }
+      renderToolItem();
+    }
+
+    /* --- Sub-panel 3.3: Papan Visual & Latihan Konversi m <-> cm --- */
+    function updateConversionVisual() {
+      const m = parseInt(document.getElementById('sliderM').value, 10);
+      const cm = parseInt(document.getElementById('sliderCm').value, 10);
+      const total = m * 100 + cm;
+
+      document.getElementById('sliderMLabel').textContent = m;
+      document.getElementById('sliderMCm').textContent = m * 100;
+      document.getElementById('sliderCmLabel').textContent = cm;
+      document.getElementById('visMeterVal').textContent = m;
+      document.getElementById('visExtraCmText').textContent = cm > 0 ? `${cm} cm` : '';
+      document.getElementById('visTotalCm').textContent = `${total} cm`;
+
+      const container = document.getElementById('meterBlocksContainer');
+      container.innerHTML = '';
+
+      if (m === 0 && cm === 0) {
+        container.innerHTML = '<span class="text-xs text-slate-400 italic">Geser slider untuk memunculkan balok meter &amp; sentimeter...</span>';
+        return;
+      }
+
+      for (let i = 1; i <= m; i++) {
+        container.innerHTML += `
+          <div class="px-4 py-2.5 rounded-2xl bg-emerald-500 text-white font-display font-bold text-sm shadow-sm flex flex-col items-center">
+            <span>1 m</span>
+            <span class="text-[11px] font-sans font-normal text-emerald-100">100 cm</span>
+          </div>
+        `;
+      }
+      if (cm > 0) {
+        container.innerHTML += `
+          <div class="px-4 py-2.5 rounded-2xl bg-sky-500 text-white font-display font-bold text-sm shadow-sm flex flex-col items-center">
+            <span>+ ${cm} cm</span>
+            <span class="text-[11px] font-sans font-normal text-sky-100">sisa cm</span>
+          </div>
+        `;
+      }
+    }
+
+    let currentConvQ = null;
+    let convStreak = 0;
+    let convAnswered = false;
+
+    function generateConvQuestion() {
+      const filter = document.getElementById('convFilter').value;
+      convAnswered = false;
+      document.getElementById('convFeedback').classList.add('hidden');
+
+      const types = ['m2cm', 'cm2m', 'mixed2cm', 'cm2mixed', 'ops'];
+      const chosen = filter === 'all' ? types[Math.floor(Math.random() * types.length)] : filter;
+
+      const storyBox = document.getElementById('convStoryBox');
+      const qDisplay = document.getElementById('convQuestionDisplay');
+      storyBox.classList.add('hidden');
+
+      const inpStyle = 'w-24 sm:w-28 text-center font-display text-2xl sm:text-3xl font-bold bg-white border-4 border-emerald-400 rounded-2xl py-1.5 text-emerald-950 focus:outline-none focus:ring-4 focus:ring-emerald-200';
+
+      if (chosen === 'm2cm') {
+        const m = Math.floor(Math.random() * 12) + 2; // 2..13 m
+        currentConvQ = {
+          type: 'single',
+          ans1: m * 100,
+          explain: `Ingat <strong>1 m = 100 cm</strong>. Maka ${m} m = ${m} × 100 cm = <strong>${m * 100} cm</strong>.`
+        };
+        qDisplay.innerHTML = `<span>${m} m =</span> <input id="convIn1" type="number" placeholder="?" class="${inpStyle}" onkeydown="if(event.key==='Enter') checkConvAnswer()"/> <span>cm</span>`;
+
+      } else if (chosen === 'cm2m') {
+        const m = Math.floor(Math.random() * 14) + 2; // 200..1500 cm
+        const cm = m * 100;
+        currentConvQ = {
+          type: 'single',
+          ans1: m,
+          explain: `Ingat <strong>100 cm = 1 m</strong>. Coret dua angka nol di belakang: ${cm} cm = <strong>${m} m</strong>.`
+        };
+        qDisplay.innerHTML = `<span>${cm} cm =</span> <input id="convIn1" type="number" placeholder="?" class="${inpStyle}" onkeydown="if(event.key==='Enter') checkConvAnswer()"/> <span>m</span>`;
+
+      } else if (chosen === 'mixed2cm') {
+        const m = Math.floor(Math.random() * 5) + 1;
+        // Sering masukkan satuan 1 digit (1..9) agar siswa terlatih menghindari jebakan 1 m 5 cm = 15 cm!
+        const cm = Math.random() < 0.5 ? (Math.floor(Math.random() * 9) + 1) : (Math.floor(Math.random() * 85) + 10);
+        const total = m * 100 + cm;
+        currentConvQ = {
+          type: 'single',
+          ans1: total,
+          trapVal: parseInt(`${m}${cm}`, 10),
+          m, cm,
+          explain: `${m} m = ${m * 100} cm. Lalu tambahkan sisanya: ${m * 100} cm + ${cm} cm = <strong>${total} cm</strong>.`
+        };
+        qDisplay.innerHTML = `<span>${m} m ${cm} cm =</span> <input id="convIn1" type="number" placeholder="?" class="${inpStyle}" onkeydown="if(event.key==='Enter') checkConvAnswer()"/> <span>cm</span>`;
+
+      } else if (chosen === 'cm2mixed') {
+        const m = Math.floor(Math.random() * 5) + 1;
+        const cm = Math.floor(Math.random() * 89) + 5;
+        const total = m * 100 + cm;
+        currentConvQ = {
+          type: 'double',
+          ans1: m,
+          ans2: cm,
+          explain: `Uraikan ratusan dan sisanya: ${total} cm = ${m * 100} cm + ${cm} cm = <strong>${m} m ${cm} cm</strong>.`
+        };
+        qDisplay.innerHTML = `
+          <span>${total} cm =</span>
+          <input id="convIn1" type="number" placeholder="?" class="w-20 text-center font-display text-2xl sm:text-3xl font-bold bg-white border-4 border-emerald-400 rounded-2xl py-1.5 text-emerald-950 focus:outline-none"/>
+          <span>m</span>
+          <input id="convIn2" type="number" placeholder="?" class="w-20 text-center font-display text-2xl sm:text-3xl font-bold bg-white border-4 border-sky-400 rounded-2xl py-1.5 text-sky-950 focus:outline-none" onkeydown="if(event.key==='Enter') checkConvAnswer()"/>
+          <span>cm</span>
+        `;
+
+      } else {
+        // Operasi tambah / kurang pita & kain seperti hlm. 123
+        const isAdd = Math.random() < 0.5;
+        if (isAdd) {
+          const m1 = Math.floor(Math.random() * 5) + 2;
+          const c1 = Math.floor(Math.random() * 40) + 10;
+          const m2 = Math.floor(Math.random() * 5) + 2;
+          const c2 = Math.floor(Math.random() * 45) + 10;
+          storyBox.innerHTML = `🎀 <strong>Cerita Pita Meutia:</strong> Meutia menyambung dua utas pita. Pita pertama panjangnya <strong>${m1} m ${c1} cm</strong> dan pita kedua <strong>${m2} m ${c2} cm</strong>. Berapa panjang seluruh pita?`;
+          storyBox.classList.remove('hidden');
+          currentConvQ = {
+            type: 'double',
+            ans1: m1 + m2,
+            ans2: c1 + c2,
+            explain: `Jumlahkan meter dengan meter (${m1} + ${m2} = ${m1 + m2} m) dan cm dengan cm (${c1} + ${c2} = ${c1 + c2} cm). Hasilnya <strong>${m1 + m2} m ${c1 + c2} cm</strong>.`
+          };
+          qDisplay.innerHTML = `
+            <span class="text-xl sm:text-2xl">${m1} m ${c1} cm + ${m2} m ${c2} cm =</span>
+            <input id="convIn1" type="number" placeholder="?" class="w-20 text-center font-display text-2xl font-bold bg-white border-4 border-emerald-400 rounded-2xl py-1.5"/>
+            <span class="text-xl">m</span>
+            <input id="convIn2" type="number" placeholder="?" class="w-20 text-center font-display text-2xl font-bold bg-white border-4 border-sky-400 rounded-2xl py-1.5" onkeydown="if(event.key==='Enter') checkConvAnswer()"/>
+            <span class="text-xl">cm</span>
+          `;
+        } else {
+          const m1 = Math.floor(Math.random() * 30) + 35;
+          const c1 = Math.floor(Math.random() * 40) + 50;
+          const m2 = Math.floor(Math.random() * 20) + 10;
+          const c2 = Math.floor(Math.random() * 35) + 10;
+          storyBox.innerHTML = `🧵 <strong>Cerita Kain Katun:</strong> Penjaga toko memiliki kain <strong>${m1} m ${c1} cm</strong>. Ia menjual kain sepanjang <strong>${m2} m ${c2} cm</strong>. Berapa sisa kainnya?`;
+          storyBox.classList.remove('hidden');
+          currentConvQ = {
+            type: 'double',
+            ans1: m1 - m2,
+            ans2: c1 - c2,
+            explain: `Kurangkan meter dengan meter (${m1} − ${m2} = ${m1 - m2} m) dan cm dengan cm (${c1} − ${c2} = ${c1 - c2} cm). Hasilnya <strong>${m1 - m2} m ${c1 - c2} cm</strong>.`
+          };
+          qDisplay.innerHTML = `
+            <span class="text-xl sm:text-2xl">${m1} m ${c1} cm − ${m2} m ${c2} cm =</span>
+            <input id="convIn1" type="number" placeholder="?" class="w-20 text-center font-display text-2xl font-bold bg-white border-4 border-emerald-400 rounded-2xl py-1.5"/>
+            <span class="text-xl">m</span>
+            <input id="convIn2" type="number" placeholder="?" class="w-20 text-center font-display text-2xl font-bold bg-white border-4 border-sky-400 rounded-2xl py-1.5" onkeydown="if(event.key==='Enter') checkConvAnswer()"/>
+            <span class="text-xl">cm</span>
+          `;
+        }
+      }
+    }
+
+    function checkConvAnswer() {
+      const in1 = document.getElementById('convIn1');
+      const in2 = document.getElementById('convIn2');
+      const fb = document.getElementById('convFeedback');
+
+      if (!in1 || in1.value.trim() === '' || (currentConvQ.type === 'double' && (!in2 || in2.value.trim() === ''))) {
+        showToast('Lengkapi semua kotak jawaban dulu ya!', 'error');
+        return;
+      }
+
+      const v1 = parseInt(in1.value, 10);
+      const v2 = currentConvQ.type === 'double' ? parseInt(in2.value, 10) : null;
+      const isRight = currentConvQ.type === 'single' ? (v1 === currentConvQ.ans1) : (v1 === currentConvQ.ans1 && v2 === currentConvQ.ans2);
+
+      fb.classList.remove('hidden');
+      if (isRight) {
+        playSound('correct');
+        if (!convAnswered) {
+          convStreak++;
+          addStars(1);
+          convAnswered = true;
+        }
+        document.getElementById('convStreak').textContent = convStreak;
+        fb.className = 'rounded-2xl p-4 text-sm sm:text-base font-medium text-left bg-emerald-50 border-2 border-emerald-300 text-emerald-900 animate-fade';
+        fb.innerHTML = `🎉 <strong>Tepat sekali!</strong> ${currentConvQ.explain} (+1 ⭐)`;
+      } else {
+        playSound('wrong');
+        convStreak = 0;
+        document.getElementById('convStreak').textContent = 0;
+        let trapMsg = '';
+        if (currentConvQ.cm && currentConvQ.cm < 10 && v1 === currentConvQ.trapVal) {
+          trapMsg = `<br/>⚠️ <strong>Awas Jebakan Nol Puluhan!</strong> ${currentConvQ.m} m itu <strong>${currentConvQ.m * 100} cm</strong>, ditambah ${currentConvQ.cm} cm jadi <strong>${currentConvQ.ans1} cm</strong> (bukan langsung ditempel jadi ${v1})!`;
+        }
+        fb.className = 'rounded-2xl p-4 text-sm sm:text-base font-medium text-left bg-rose-50 border-2 border-rose-300 text-rose-900 animate-fade';
+        fb.innerHTML = `😅 <strong>Belum tepat.</strong> Ingat kunci: <strong>1 m = 100 cm</strong>.${trapMsg}`;
+      }
+    }
+
+    /* =========================================================================
+       5. MODUL TRYOUT SAS (12 SOAL CURATED SESUAI BUKU PAKET + PEMBAHASAN)
+       ========================================================================= */
+    /**
+     * Membuat ilustrasi SVG mini penggaris untuk soal Tryout.
+     */
+    function buildMiniRulerSVG(startCm, endCm, color = '#fbbf24') {
+      const px = 42;
+      const origin = 30;
+      const x1 = origin + startCm * px;
+      const x2 = origin + endCm * px;
+      const w = x2 - x1;
+      let ticks = '';
+      for (let i = 0; i <= 12; i++) {
+        const tx = origin + i * px;
+        ticks += `<line x1="${tx}" y1="0" x2="${tx}" y2="20" stroke="#78350f" stroke-width="2"/>`;
+        ticks += `<text x="${tx}" y="38" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#78350f">${i}</text>`;
+        if (i < 12) {
+          ticks += `<line x1="${tx + px / 2}" y1="0" x2="${tx + px / 2}" y2="12" stroke="#b45309" stroke-width="1.2"/>`;
+        }
+      }
+      return `
+        <div class="overflow-x-auto bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <svg viewBox="0 0 564 135" class="w-full max-w-lg mx-auto h-auto block">
+            <line x1="${x1}" y1="18" x2="${x1}" y2="85" stroke="#ef4444" stroke-width="2" stroke-dasharray="4,3"/>
+            <line x1="${x2}" y1="18" x2="${x2}" y2="85" stroke="#10b981" stroke-width="2" stroke-dasharray="4,3"/>
+            <!-- Pensil -->
+            <rect x="${x1}" y="26" width="${Math.max(20, w - 24)}" height="22" rx="4" fill="${color}" stroke="#92400e" stroke-width="2"/>
+            <polygon points="${x2 - 24},26 ${x2},37 ${x2 - 24},48" fill="#fde68a" stroke="#92400e" stroke-width="2"/>
+            <polygon points="${x2 - 8},33 ${x2},37 ${x2 - 8},41" fill="#1e293b"/>
+            <!-- Penggaris -->
+            <g transform="translate(0, 68)">
+              <rect x="14" y="0" width="536" height="54" rx="8" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+              ${ticks}
+              <text x="542" y="48" text-anchor="end" font-family="Fredoka" font-size="11" font-weight="700" fill="#92400e">cm</text>
+            </g>
+          </svg>
+        </div>
+      `;
+    }
+
+    const tryoutBank = [
+      // === 6 SOAL BAB 2: KALIMAT MATEMATIKA ===
+      {
+        id: 'km1', bab: 2,
+        question: 'Isilah nilai yang belum diketahui pada kalimat matematika berikut:  38 + □ = 67',
+        options: ['29', '31', '39', '105'],
+        answerIdx: 0,
+        explanation: 'Untuk mencari bagian yang hilang pada penjumlahan, kurangi hasil dengan bilangan yang diketahui: 67 − 38 = 29. (Cek: 38 + 29 = 67).'
+      },
+      {
+        id: 'km2', bab: 2,
+        question: 'Bilangan yang tepat untuk mengisi kotak kosong pada kalimat matematika  □ + 48 = 84  adalah ...',
+        options: ['34', '36', '44', '46'],
+        answerIdx: 1,
+        explanation: 'Jumlah seluruhnya 84, bagian kedua 48. Maka bilangan pertama = 84 − 48 = 36. (Cek: 36 + 48 = 84).'
+      },
+      {
+        id: 'km3', bab: 2,
+        question: 'Tentukan bilangan pengganti kotak kosong:  83 − □ = 38',
+        options: ['45', '55', '43', '51'],
+        answerIdx: 0,
+        explanation: 'Bilangan mula-mula 83 dan sisanya 38. Maka bilangan pengurangnya adalah 83 − 38 = 45. (Cek: 83 − 45 = 38).'
+      },
+      {
+        id: 'km4', bab: 2,
+        question: '⚠️ Hati-hati! Nilai yang tepat untuk mengisi  □ − 45 = 26  adalah ...',
+        options: ['19', '21', '61', '71'],
+        answerIdx: 3,
+        explanation: 'Kotak kosong berada di PALING DEPAN pengurangan (bilangan mula-mula / paling besar), jadi kita TAMBAHKAN: 45 + 26 = 71. (Cek: 71 − 45 = 26).'
+      },
+      {
+        id: 'km5', bab: 2,
+        question: 'Di perpustakaan sekolah terdapat 96 buku bacaan. Setelah sebagian dipinjam siswa, buku yang masih tersisa di rak adalah 48 buah. Berapa banyak buku yang dipinjam siswa?',
+        options: ['42 buku', '46 buku', '48 buku', '52 buku'],
+        answerIdx: 2,
+        explanation: 'Kalimat matematikanya: 96 − □ = 48. Maka banyak buku yang dipinjam = 96 − 48 = 48 buku.'
+      },
+      {
+        id: 'km6', bab: 2,
+        question: 'Hari ini Pak Slamet menjual 37 ekor ayam di pasar. Ternyata masih ada sisa 28 ekor ayam di kandang. Berapa banyak ayam Pak Slamet mula-mula?',
+        options: ['9 ekor', '55 ekor', '65 ekor', '75 ekor'],
+        answerIdx: 2,
+        explanation: 'Kalimat matematikanya: □ − 37 = 28. Untuk mencari jumlah mula-mula, tambahkan yang dijual dan sisa: 37 + 28 = 65 ekor.'
+      },
+
+      // === 6 SOAL BAB 3: PENGUKURAN PANJANG ===
+      {
+        id: 'pj1', bab: 3,
+        question: 'Perhatikan gambar pengukuran pensil berikut! Panjang pensil tersebut adalah ...',
+        visual: buildMiniRulerSVG(0, 8, '#fbbf24'),
+        options: ['7 cm', '8 cm', '9 cm', '10 cm'],
+        answerIdx: 1,
+        explanation: 'Ujung kiri pensil tepat di angka 0 cm dan ujung kanannya di angka 8 cm. Jadi panjang pensil adalah 8 cm.'
+      },
+      {
+        id: 'pj2', bab: 3,
+        question: '⚠️ Amati posisi pensil di bawah ini dengan teliti! Berapakah panjang sebenarnya pensil tersebut?',
+        visual: buildMiniRulerSVG(3, 10, '#38bdf8'),
+        options: ['3 cm', '6 cm', '7 cm', '10 cm'],
+        answerIdx: 2,
+        explanation: 'Ujung kiri pensil TIDAK di angka 0, melainkan di angka 3 cm, dan ujung kanan di angka 10 cm. Jadi panjangnya = 10 − 3 = 7 cm.'
+      },
+      {
+        id: 'pj3', bab: 3,
+        question: 'Alfa ingin mengukur panjang papan tulis di kelasnya. Alat ukur baku yang paling tepat digunakan Alfa adalah ...',
+        options: ['Penggaris 30 cm', 'Meteran gulung', 'Timbangan digital', 'Jengkal tangan'],
+        answerIdx: 1,
+        explanation: 'Panjang papan tulis jauh melebihi penggaris 30 cm, sehingga alat ukur baku yang tepat adalah meteran gulung.'
+      },
+      {
+        id: 'pj4', bab: 3,
+        question: 'Tinggi badan Lilik adalah 1 m 5 cm. Jika dinyatakan dalam satuan sentimeter (cm) seluruhnya, tinggi badan Lilik adalah ...',
+        options: ['15 cm', '105 cm', '150 cm', '1.005 cm'],
+        answerIdx: 1,
+        explanation: 'Ingat 1 m = 100 cm. Maka 1 m 5 cm = 100 cm + 5 cm = 105 cm (hati-hati jangan terkecoh menjawab 15 cm!).'
+      },
+      {
+        id: 'pj5', bab: 3,
+        question: 'Panjang kebun jagung Paman Meutia adalah 900 cm. Berapa meter (m) panjang kebun jagung tersebut?',
+        options: ['9 m', '90 m', '900 m', '9.000 m'],
+        answerIdx: 0,
+        explanation: 'Karena 100 cm = 1 m, maka 900 cm = 900 : 100 = 9 m.'
+      },
+      {
+        id: 'pj6', bab: 3,
+        question: 'Ibu Meutia memiliki kain sepanjang 850 cm. Ibu akan membuat 3 seragam yang masing-masing membutuhkan kain 200 cm. Berapakah sisa kain Ibu Meutia?',
+        options: ['150 cm', '200 cm', '250 cm', '600 cm'],
+        answerIdx: 2,
+        explanation: 'Kain yang dipakai untuk 3 seragam = 200 + 200 + 200 = 600 cm. Maka sisa kain = 850 cm − 600 cm = 250 cm.'
+      }
+    ];
+
+    let tryoutQuestions = [];
+    let tryoutAnswers = [];
+    let tryoutIdx = 0;
+    let tryoutTimerId = null;
+    let tryoutSecondsLeft = 900;
+
+    function startTryout(withTimer) {
+      playSound('click');
+      // Acak urutan soal tetapi tetap 12 soal lengkap
+      tryoutQuestions = [...tryoutBank].sort(() => Math.random() - 0.5);
+      tryoutAnswers = new Array(tryoutQuestions.length).fill(null);
+      tryoutIdx = 0;
+
+      document.getElementById('tryout-intro').classList.add('hidden');
+      document.getElementById('tryout-result').classList.add('hidden');
+      document.getElementById('tryout-active').classList.remove('hidden');
+      document.getElementById('tryoutConfirmBox').classList.add('hidden');
+
+      if (tryoutTimerId) clearInterval(tryoutTimerId);
+      const timerBadge = document.getElementById('tryoutTimerBadge');
+      if (withTimer) {
+        tryoutSecondsLeft = 15 * 60;
+        timerBadge.classList.remove('hidden');
+        timerBadge.classList.add('flex');
+        updateTimerDisplay();
+        tryoutTimerId = setInterval(() => {
+          tryoutSecondsLeft--;
+          updateTimerDisplay();
+          if (tryoutSecondsLeft <= 0) {
+            clearInterval(tryoutTimerId);
+            showToast('Waktu habis! Mengumpulkan jawaban...', 'info');
+            finishTryout();
+          }
+        }, 1000);
+      } else {
+        timerBadge.classList.add('hidden');
+        timerBadge.classList.remove('flex');
+      }
+
+      renderTryoutQuestion();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(tryoutSecondsLeft / 60);
+      const s = tryoutSecondsLeft % 60;
+      document.getElementById('tryoutTimerText').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderTryoutNav() {
+      const nav = document.getElementById('tryoutNavGrid');
+      nav.innerHTML = '';
+      tryoutQuestions.forEach((_, idx) => {
+        const answered = tryoutAnswers[idx] !== null;
+        const isCurrent = idx === tryoutIdx;
+        let cls = 'w-9 h-9 rounded-xl font-display font-bold text-sm border-2 transition ';
+        if (isCurrent) {
+          cls += 'bg-indigo-600 text-white border-indigo-600 scale-110 shadow';
+        } else if (answered) {
+          cls += 'bg-emerald-100 text-emerald-800 border-emerald-400';
+        } else {
+          cls += 'bg-white text-slate-500 border-slate-200 hover:border-indigo-300';
+        }
+        const btn = document.createElement('button');
+        btn.className = cls;
+        btn.textContent = idx + 1;
+        btn.onclick = () => { tryoutIdx = idx; renderTryoutQuestion(); };
+        nav.appendChild(btn);
+      });
+    }
+
+    function renderTryoutQuestion() {
+      const q = tryoutQuestions[tryoutIdx];
+      document.getElementById('tryoutCurrentNum').textContent = tryoutIdx + 1;
+      const badge = document.getElementById('tryoutTopicBadge');
+      if (q.bab === 2) {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800';
+        badge.textContent = '🧩 Bab 2: Kalimat Matematika';
+      } else {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+        badge.textContent = '📏 Bab 3: Pengukuran Panjang';
+      }
+
+      document.getElementById('tryoutQuestionText').textContent = q.question;
+
+      const visualSlot = document.getElementById('tryoutVisualSlot');
+      if (q.visual) {
+        visualSlot.innerHTML = q.visual;
+        visualSlot.classList.remove('hidden');
+      } else {
+        visualSlot.classList.add('hidden');
+        visualSlot.innerHTML = '';
+      }
+
+      const optsGrid = document.getElementById('tryoutOptionsGrid');
+      const letters = ['A', 'B', 'C', 'D'];
+      optsGrid.innerHTML = '';
+
+      q.options.forEach((optText, i) => {
+        const selected = tryoutAnswers[tryoutIdx] === i;
+        const btn = document.createElement('button');
+        btn.className = selected
+          ? 'btn-pop text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50 text-indigo-950 font-semibold flex items-center gap-3 shadow-sm'
+          : 'btn-pop text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50 text-slate-800 font-medium flex items-center gap-3';
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-bold text-sm flex-shrink-0 ${selected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}">${letters[i]}</span>
+          <span class="text-sm sm:text-base">${optText}</span>
+        `;
+        btn.onclick = () => {
+          playSound('click');
+          tryoutAnswers[tryoutIdx] = i;
+          renderTryoutQuestion();
+        };
+        optsGrid.appendChild(btn);
+      });
+
+      document.getElementById('tryoutPrevBtn').disabled = tryoutIdx === 0;
+      const isLast = tryoutIdx === tryoutQuestions.length - 1;
+      document.getElementById('tryoutNextBtn').classList.toggle('hidden', isLast);
+      document.getElementById('tryoutSubmitBtn').classList.toggle('hidden', !isLast);
+      document.getElementById('tryoutConfirmBox').classList.add('hidden');
+
+      renderTryoutNav();
+    }
+
+    function prevTryoutQuestion() {
+      if (tryoutIdx > 0) {
+        playSound('click');
+        tryoutIdx--;
+        renderTryoutQuestion();
+      }
+    }
+
+    function nextTryoutQuestion() {
+      if (tryoutIdx < tryoutQuestions.length - 1) {
+        playSound('click');
+        tryoutIdx++;
+        renderTryoutQuestion();
+      }
+    }
+
+    function requestFinishTryout() {
+      const unanswered = tryoutAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        document.getElementById('tryoutUnansweredCount').textContent = unanswered;
+        document.getElementById('tryoutConfirmBox').classList.remove('hidden');
+      } else {
+        finishTryout();
+      }
+    }
+
+    function hideFinishConfirm() {
+      document.getElementById('tryoutConfirmBox').classList.add('hidden');
+    }
+
+    function finishTryout() {
+      if (tryoutTimerId) clearInterval(tryoutTimerId);
+      playSound('win');
+
+      let totalCorrect = 0;
+      let bab2Correct = 0;
+      let bab3Correct = 0;
+
+      const reviewList = document.getElementById('tryoutReviewList');
+      reviewList.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      tryoutQuestions.forEach((q, idx) => {
+        const userAns = tryoutAnswers[idx];
+        const isCorrect = userAns === q.answerIdx;
+        if (isCorrect) {
+          totalCorrect++;
+          if (q.bab === 2) bab2Correct++;
+          else bab3Correct++;
+        }
+
+        const card = document.createElement('div');
+        card.className = `bg-white rounded-2xl border-2 p-5 space-y-3 ${isCorrect ? 'border-emerald-200' : 'border-rose-200'}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${q.bab === 2 ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'}">
+              Soal ${idx + 1} • ${q.bab === 2 ? 'Bab 2' : 'Bab 3'}
+            </span>
+            <span class="text-xs font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">
+              ${isCorrect ? '✅ Jawaban Benar' : '❌ Perlu Dipelajari Lagi'}
+            </span>
+          </div>
+          <div class="font-semibold text-slate-800 text-sm sm:text-base">${q.question}</div>
+          ${q.visual ? q.visual : ''}
+          <div class="grid sm:grid-cols-2 gap-2 text-xs sm:text-sm">
+            <div class="p-2.5 rounded-xl ${isCorrect ? 'bg-emerald-50 text-emerald-900' : 'bg-rose-50 text-rose-900'}">
+              <strong>Jawabanmu:</strong> ${userAns !== null ? `${letters[userAns]}. ${q.options[userAns]}` : '<em>Tidak dijawab</em>'}
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-900">
+              <strong>Kunci Jawaban:</strong> ${letters[q.answerIdx]}. ${q.options[q.answerIdx]}
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-xs sm:text-sm text-sky-950">
+            <strong>💡 Pembahasan:</strong> ${q.explanation}
+          </div>
+        `;
+        reviewList.appendChild(card);
+      });
+
+      const score = Math.round((totalCorrect / tryoutQuestions.length) * 100);
+      addStars(totalCorrect);
+
+      document.getElementById('resultScoreBig').textContent = score;
+      document.getElementById('resBab2').textContent = bab2Correct;
+      document.getElementById('resBab3').textContent = bab3Correct;
+
+      document.getElementById('resBab2Note').textContent = bab2Correct >= 5
+        ? 'Mantap! Sudah sangat siap menghadapi Kalimat Matematika.'
+        : 'Yuk ulangi lagi pola □ − b = c di Lab Kalimat Matematika!';
+      document.getElementById('resBab3Note').textContent = bab3Correct >= 5
+        ? 'Keren! Pengukuran panjang & konversi sudah dikuasai.'
+        : 'Yuk latih lagi baca penggaris tidak dari 0 & 1 m = 100 cm di Lab Panjang!';
+
+      let emoji = '🎉', msg = '';
+      if (score >= 90) {
+        emoji = '🏆';
+        msg = 'Luar biasa! Kamu sudah siap 100% menaklukkan SAS Matematika besok!';
+      } else if (score >= 75) {
+        emoji = '🌟';
+        msg = 'Bagus sekali! Pelajari sedikit pembahasan soal yang keliru agar besok dapat nilai 100!';
+      } else {
+        emoji = '💪';
+        msg = 'Semangat terus! Lihat pembahasan di bawah bersama Kakak Tutor ya, pasti langsung paham!';
+      }
+      document.getElementById('resultEmoji').textContent = emoji;
+      document.getElementById('resultMessage').textContent = msg;
+
+      document.getElementById('tryout-active').classList.add('hidden');
+      document.getElementById('tryout-result').classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       6. KERTAS BURAM DIGITAL (CANVAS CORET-CORET RESPONSIF)
+       ========================================================================= */
+    let spCanvas, spCtx;
+    let spDrawing = false;
+    let spColor = '#1e293b';
+
+    function initScratchpad() {
+      spCanvas = document.getElementById('scratchpadCanvas');
+      spCtx = spCanvas.getContext('2d');
+
+      const getPos = (e) => {
+        const rect = spCanvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      };
+
+      spCanvas.addEventListener('pointerdown', (e) => {
+        spDrawing = true;
+        const p = getPos(e);
+        spCtx.beginPath();
+        spCtx.moveTo(p.x, p.y);
+        spCanvas.setPointerCapture(e.pointerId);
+      });
+
+      spCanvas.addEventListener('pointermove', (e) => {
+        if (!spDrawing) return;
+        const p = getPos(e);
+        spCtx.lineTo(p.x, p.y);
+        spCtx.strokeStyle = spColor;
+        spCtx.lineWidth = 3.5;
+        spCtx.lineCap = 'round';
+        spCtx.lineJoin = 'round';
+        spCtx.stroke();
+      });
+
+      const stop = () => { spDrawing = false; };
+      spCanvas.addEventListener('pointerup', stop);
+      spCanvas.addEventListener('pointercancel', stop);
+    }
+
+    function resizeScratchpad() {
+      const wrap = document.getElementById('scratchpadWrap');
+      if (!wrap || !spCanvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      spCanvas.width = w * dpr;
+      spCanvas.height = h * dpr;
+      spCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function openScratchpad() {
+      playSound('click');
+      document.getElementById('scratchpadModal').classList.remove('hidden');
+      setTimeout(resizeScratchpad, 30);
+    }
+
+    function closeScratchpad() {
+      document.getElementById('scratchpadModal').classList.add('hidden');
+    }
+
+    function setPenColor(hex) {
+      spColor = hex;
+      playSound('click');
+    }
+
+    function clearScratchpad() {
+      if (!spCtx || !spCanvas) return;
+      spCtx.clearRect(0, 0, spCanvas.width, spCanvas.height);
+      playSound('click');
+    }
+
+    /* =========================================================================
+       7. INISIALISASI SAAT HALAMAN DIMUAT
+       ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      // Tab awal
+      switchTab('home');
+
+      // Inisialisasi Bab 2
+      setKalimatMode('konsep');
+      selectPattern(0);
+      generateKmQuestion();
+      setupPossibilityChallenge('add');
+
+      // Inisialisasi Bab 3
+      buildRulerTicks();
+      initRulerDragging();
+      setPanjangMode('penggaris');
+      setRulerChallengeMode('normal');
+      renderToolItem();
+      updateConversionVisual();
+      generateConvQuestion();
+
+      // Inisialisasi Kertas Buram
+      initScratchpad();
+      window.addEventListener('resize', () => {
+        if (!document.getElementById('scratchpadModal').classList.contains('hidden')) {
+          resizeScratchpad();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
